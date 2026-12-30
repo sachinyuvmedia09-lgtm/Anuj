@@ -1,181 +1,120 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0b0b0b" />
-    <title>Portrixe® — Creative Studio</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css" />
-    <script src="script.js" defer></script>
-  </head>
-  <body>
-    <header class="site-header">
-      <a class="brand" href="#home" aria-label="Portrixe home">
-        <img src="https://framerusercontent.com/images/58zqQZtImiZ5LXPrb9OoCOajHMk.png?width=546&amp;height=109" alt="Portrixe" />
-      </a>
-      <nav class="desktop-nav" aria-label="Main navigation">
-        <a href="#about">About</a>
-        <a href="#expertise">Expertise</a>
-        <a href="#blogs">Blogs</a>
-        <a href="#contact">Contact</a>
-      </nav>
-      <a class="project-link" href="#contact">Start a Project <span>↗</span></a>
-      <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false">
-        <span></span><span></span>
-      </button>
-      <nav class="mobile-menu" aria-label="Mobile navigation">
-        <a href="#about">About</a>
-        <a href="#expertise">Expertise</a>
-        <a href="#blogs">Blogs</a>
-        <a href="#contact">Contact</a>
-        <a href="#contact">Start a Project <span>↗</span></a>
-      </nav>
-    </header>
-
-    <main>
-      <section class="hero" id="home">
-        <div class="hero-media">
-          <div class="hero-slide is-active" style="--image:url('https://framerusercontent.com/images/kATPE4tr4ORiZnqG9UALE75bfoc.png?width=1500&height=2676')"></div>
-          <div class="hero-slide" style="--image:url('https://framerusercontent.com/images/HlVbNQTyED1JcP1DI6gNHMNs.png?width=1500&height=2554')"></div>
-          <div class="hero-slide" style="--image:url('https://framerusercontent.com/images/uo5EqWaqZV3bIA6DrR4QFxP0Aqo.png?width=1500&height=1863')"></div>
-          <div class="hero-overlay"></div>
-        </div>
-        <div class="hero-services" aria-label="Services">
-          <span>Brand Identity</span>
-          <span>UI/UX Design</span>
-          <span>Web Development</span>
-        </div>
-        <div class="hero-copy">
-          <p class="hero-kicker">Design that drives impact.</p>
-          <h1 aria-label="Portrixe">Portrixe<sup>®</sup></h1>
-        </div>
-        <div class="hero-dots" aria-label="Hero slides">
-          <button class="is-active" type="button" aria-label="Show slide 1"></button>
-          <button type="button" aria-label="Show slide 2"></button>
-          <button type="button" aria-label="Show slide 3"></button>
-        </div>
-      </section>
-
-      <section class="about" id="about">
-        <p class="section-label">About</p>
-        <h2 class="about-heading reveal-words">We craft bold digital experiences that engage audiences, elevate brands, and deliver real impact.</h2>
-        <div class="about-composition">
-          <img class="about-image about-image-left" src="https://framerusercontent.com/images/yrBIPmCbzbMtwxeTp6UT4UccI.png?width=1500&amp;height=1045" alt="Creative portrait" />
-          <img class="about-image about-image-center" src="https://framerusercontent.com/images/TFQpDhjDNL9wdOnDjkPE5h7oCn4.png?width=1500&amp;height=1718" alt="Studio portrait" />
-          <img class="about-image about-image-right" src="https://framerusercontent.com/images/sxOqcHzN7a1P7mPb7v7lhUV90ek.png?width=1500&amp;height=1609" alt="Editorial portrait" />
-          <div class="about-copy">
-            <p>We create meaningful digital experiences by combining strategy, design, and technology to help brands grow and stand out.</p>
-            <div class="stats">
-              <div><strong data-count="15">15</strong><span>+</span><p>Years Experience</p></div>
-              <div><strong data-count="10">10</strong><span>K+</span><p>Clients Worldwide</p></div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="expertise" id="expertise">
-        <p class="section-label">Expertise</p>
-        <div class="expertise-stack">
-          <article class="expertise-card" style="--card-image:url('https://framerusercontent.com/images/ydOiNMh5TzE424sVceqPUFGrR50.png?width=1500&height=1917')">
-            <div class="card-number">01</div>
-            <div class="card-copy"><h3>Brand Identity</h3><p>Creating distinctive visual identities that define and elevate brands.</p></div>
-          </article>
-          <article class="expertise-card" style="--card-image:url('https://framerusercontent.com/images/4hkWgEzVI0s2NsSK5gSklIhcKPE.png?width=1309&height=1582')">
-            <div class="card-number">02</div>
-            <div class="card-copy"><h3>Digital Design</h3><p>Designing modern interfaces and seamless user experiences.</p></div>
-          </article>
-          <article class="expertise-card" style="--card-image:url('https://framerusercontent.com/images/Y0n8540g82Drl7rsyaZCJ3WiksQ.png?width=1500&height=1900')">
-            <div class="card-number">03</div>
-            <div class="card-copy"><h3>Web Development</h3><p>Building fast, scalable, and high-performance digital products.</p></div>
-          </article>
-          <article class="expertise-card" style="--card-image:url('https://framerusercontent.com/images/rRrobyf8envR6MeBmfXWzmjJao.png?width=1500&height=1407')">
-            <div class="card-number">04</div>
-            <div class="card-copy"><h3>Creative Direction</h3><p>Leading visual concepts and crafting compelling brand narratives.</p></div>
-          </article>
-        </div>
-      </section>
-
-      <section class="testimonial">
-        <div class="testimonial-copy">
-          <blockquote>“The team delivered beyond expectations. From concept to execution, every detail was handled with precision and creativity. Truly a world-class experience.”</blockquote>
-          <div class="testimonial-person"><h3>Sarah Williams</h3><p>Brand Manager, Lumina</p></div>
-        </div>
-        <div class="testimonial-image-wrap">
-          <img src="https://framerusercontent.com/images/sFZP4vpAyvA3oQd2AYazdJ5mVH4.png?width=1500&amp;height=1904" alt="Sarah Williams" />
-        </div>
-      </section>
-
-      <section class="projects" id="projects">
-        <p class="section-label">Selected Projects</p>
-        <h2>Selected Projects</h2>
-        <div class="project-list">
-          <article class="project project-left">
-            <a href="#contact" class="project-image"><img src="https://framerusercontent.com/images/XMKK2sFGlpPQ2mgWHf9dQ9obzHM.png?width=1500&amp;height=1471" alt="Prismico project" /></a>
-            <div class="project-meta"><h3>Prismico</h3><p>Brand Identity, Digital Design</p></div>
-          </article>
-          <article class="project project-right">
-            <a href="#contact" class="project-image"><img src="https://framerusercontent.com/images/du83xT4nZjLHayrqSdyvfVx4.png?width=1500&amp;height=1859" alt="Lumina project" /></a>
-            <div class="project-meta"><h3>Lumina</h3><p>UI/UX Design, Web Experience</p></div>
-          </article>
-          <article class="project project-wide">
-            <a href="#contact" class="project-image"><img src="https://framerusercontent.com/images/p2p2VnuJxROTWbOR0VZ17SiJcI.png?width=1500&amp;height=1875" alt="Velar project" /></a>
-            <div class="project-meta"><h3>Velar</h3><p>Creative Direction, Visual Identity</p></div>
-          </article>
-          <article class="project project-right-small">
-            <a href="#contact" class="project-image"><img src="https://framerusercontent.com/images/P05xErF1rf7ZuwMkGZCsi1yPk.png?width=1500&amp;height=1875" alt="Neura project" /></a>
-            <div class="project-meta"><h3>Neura</h3><p>Product Design, Development</p></div>
-          </article>
-          <article class="project project-left-small">
-            <a href="#contact" class="project-image"><img src="https://framerusercontent.com/images/XK759MQtoWGyC3HVylz2YRdxTRA.png?width=1500&amp;height=1797" alt="Axion project" /></a>
-            <div class="project-meta"><h3>Axion</h3><p>Digital Strategy, Web Design</p></div>
-          </article>
-        </div>
-      </section>
-
-      <section class="awards">
-        <p class="section-label">All Awards</p>
-        <h2>All Awards</h2>
-        <div class="award-list">
-          <a class="award-row" href="#contact"><span>01</span><h3>Aether Studio</h3><p>Branding &amp; Web Design</p><time>2025</time></a>
-          <a class="award-row" href="#contact"><span>02</span><h3>Nova Collective</h3><p>UI/UX Design</p><time>2025</time></a>
-          <a class="award-row" href="#contact"><span>03</span><h3>Orion Identity</h3><p>Digital Product Design</p><time>2024</time></a>
-          <a class="award-row" href="#contact"><span>04</span><h3>Future Archive</h3><p>Creative Direction</p><time>2024</time></a>
-          <a class="award-row" href="#contact"><span>05</span><h3>Parallel Forms</h3><p>Art Direction</p><time>2023</time></a>
-        </div>
-      </section>
-
-      <section class="insights" id="blogs">
-        <p class="section-label">Latest Insights</p>
-        <h2>Latest Insights</h2>
-        <div class="insight-grid">
-          <a class="insight-card" href="#contact"><div class="insight-image"><img src="https://framerusercontent.com/images/sFZP4vpAyvA3oQd2AYazdJ5mVH4.png?width=1500&amp;height=1904" alt="Design Trends in Motion" /></div><time>March 23, 2026</time><h3>Design Trends in Motion</h3></a>
-          <a class="insight-card" href="#contact"><div class="insight-image"><img src="https://framerusercontent.com/images/du83xT4nZjLHayrqSdyvfVx4.png?width=1500&amp;height=1859" alt="Exploring Modern Visual Identity" /></div><time>March 24, 2026</time><h3>Exploring Modern Visual Identity</h3></a>
-          <a class="insight-card" href="#contact"><div class="insight-image"><img src="https://framerusercontent.com/images/p2p2VnuJxROTWbOR0VZ17SiJcI.png?width=1500&amp;height=1875" alt="The Future of Digital Aesthetics" /></div><time>March 25, 2026</time><h3>The Future of Digital Aesthetics</h3></a>
-          <a class="insight-card" href="#contact"><div class="insight-image"><img src="https://framerusercontent.com/images/P05xErF1rf7ZuwMkGZCsi1yPk.png?width=1500&amp;height=1875" alt="Designing for User Experience" /></div><time>March 26, 2026</time><h3>Designing for User Experience</h3></a>
-        </div>
-      </section>
-
-      <section class="contact" id="contact">
-        <div class="contact-marquee" aria-label="Get in touch">
-          <span>Get in touch.</span><span>Get in touch.</span>
-        </div>
-        <img class="contact-portrait" src="https://framerusercontent.com/images/b9UGt2D4H6kmk5D4ahq8DNIM.png?width=1500&amp;height=2250" alt="Portrait" />
-        <a class="contact-link" href="mailto:hello@portrixe.studio">Contact Us <span>↗</span></a>
-      </section>
-    </main>
-
-    <footer class="site-footer">
-      <a class="footer-logo" href="#home">Portrixe<sup>®</sup></a>
-      <div class="footer-row">
-        <p>Portrixe® — Creative Studio</p>
-        <nav aria-label="Footer navigation">
-          <a href="#home">Home</a><a href="#about">About</a><a href="#projects">Projects</a><a href="#blogs">Blogs</a><a href="#contact">Contact</a>
-        </nav>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f3eb">
+  <meta name="description" content="Portrixe is an independent creative studio working across brand identity, digital design, and web development.">
+  <title>Portrixe® — Independent Creative Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body id="home">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="progress" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="wordmark" href="#home" aria-label="Portrixe home">portrixe<span>®</span></a>
+    <button class="menu-toggle" type="button" aria-controls="navigation" aria-expanded="false" hidden>Menu <span aria-hidden="true">+</span></button>
+    <nav id="navigation" aria-label="Main navigation">
+      <a href="#projects">Work</a><a href="#about">Studio</a><a href="#expertise">Services</a><a href="#blogs">Journal</a><a class="mobile-contact" href="#contact">Start a project ?</a>
+    </nav>
+    <a class="pill header-contact" href="#contact">Start a project <span aria-hidden="true">↗</span></a>
+  </header>
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-top mono"><span><i></i> Independent creative studio</span><a href="#projects">Scroll to explore <span aria-hidden="true">↓</span></a></div>
+      <h1 id="hero-title">Made to<br><em>stand out.</em></h1>
+      <div class="hero-stage">
+        <img src="assets/hero.webp" alt="" width="1536" height="1024" fetchpriority="high">
+        <span class="hero-coordinate mono" aria-hidden="true">P® / FIG. 01</span>
+        <a class="hero-action" href="#projects" aria-label="Explore selected work">↘</a>
       </div>
-      <p class="copyright">© 2026 Portrixe. All rights reserved.</p>
-    </footer>
-  </body>
+      <div class="hero-bottom"><p>Distinctive brands and digital experiences with a point of view.</p><span class="mono">Brand identity / Digital design / Web development</span></div>
+    </section>
+    <section class="work wrap" id="projects">
+      <div class="section-head" data-reveal><div><p class="eyebrow">Portfolio</p><h2>Selected<br><em>work.</em></h2></div><p>Five projects across identity, digital products and the web.</p></div>
+      <div class="work-grid">
+        <article class="project" data-reveal>
+          <a class="project-link" href="assets/prismico-1400.webp" data-description="A visual identity and digital design exploration built around color, contrast and a recognizable graphic language." aria-label="View Prismico project">
+            <div class="project-media"><img src="assets/prismico-960.webp" alt="Prismico project artwork" loading="lazy" decoding="async"><span class="project-arrow" aria-hidden="true">↗</span></div>
+            <div class="project-caption"><div><h3>Prismico</h3><p>Brand identity / Digital design</p></div><span class="mono">01</span></div>
+          </a>
+        </article>
+        <article class="project" data-reveal>
+          <a class="project-link" href="assets/lumina-1400.webp" data-description="A web experience shaped by clear hierarchy, considered typography and an interface that gives the content room to breathe." aria-label="View Lumina project">
+            <div class="project-media"><img src="assets/lumina-960.webp" alt="Lumina project artwork" loading="lazy" decoding="async"><span class="project-arrow" aria-hidden="true">↗</span></div>
+            <div class="project-caption"><div><h3>Lumina</h3><p>UI/UX design / Web experience</p></div><span class="mono">02</span></div>
+          </a>
+        </article>
+        <article class="project" data-reveal>
+          <a class="project-link" href="assets/velar-1400.webp" data-description="A visual identity exploration that uses editorial composition and image direction to define a consistent point of view." aria-label="View Velar project">
+            <div class="project-media"><img src="assets/velar-1400.webp" alt="Velar project artwork" loading="lazy" decoding="async"><span class="project-arrow" aria-hidden="true">↗</span></div>
+            <div class="project-caption"><div><h3>Velar</h3><p>Creative direction / Visual identity</p></div><span class="mono">03</span></div>
+          </a>
+        </article>
+        <article class="project" data-reveal>
+          <a class="project-link" href="assets/neura-1400.webp" data-description="A digital product concept focused on how its interface and underlying components work together across screens." aria-label="View Neura project">
+            <div class="project-media"><img src="assets/neura-960.webp" alt="Neura project artwork" loading="lazy" decoding="async"><span class="project-arrow" aria-hidden="true">↗</span></div>
+            <div class="project-caption"><div><h3>Neura</h3><p>Product design / Development</p></div><span class="mono">04</span></div>
+          </a>
+        </article>
+        <article class="project" data-reveal>
+          <a class="project-link" href="assets/axion-1400.webp" data-description="A web design exploration that translates digital strategy into a hierarchy of content, visuals and interactions." aria-label="View Axion project">
+            <div class="project-media"><img src="assets/axion-960.webp" alt="Axion project artwork" loading="lazy" decoding="async"><span class="project-arrow" aria-hidden="true">↗</span></div>
+            <div class="project-caption"><div><h3>Axion</h3><p>Digital strategy / Web design</p></div><span class="mono">05</span></div>
+          </a>
+        </article>
+      </div>
+    </section>
+    <section class="studio" id="about">
+      <div class="wrap studio-grid">
+        <div data-reveal><p class="eyebrow">The studio</p><h2>Make it<br><em>matter.</em></h2></div>
+        <div class="studio-copy" data-reveal><p>We bring strategy, design and technology together to help brands find their voice and build digital experiences around it.</p><a class="pill" href="#contact">Work with us <span aria-hidden="true">↗</span></a></div>
+        <figure class="studio-image" data-reveal><img src="assets/studio-1100.webp" alt="Editorial portrait from Portrixe" loading="lazy" decoding="async"></figure>
+        <figure class="quote" data-reveal><blockquote>“The team delivered beyond expectations. From concept to execution, every detail was handled with precision and creativity. Truly a world-class experience.”</blockquote><figcaption>Sarah Williams · Brand Manager, Lumina</figcaption></figure>
+      </div>
+    </section>
+    <section class="services wrap" id="expertise">
+      <div class="section-head" data-reveal><div><p class="eyebrow">Expertise</p><h2>What we <em>do.</em></h2></div></div>
+      <div class="service-list">
+        <details open><summary><span class="mono">01</span><h3>Brand Identity</h3><span class="plus" aria-hidden="true"></span></summary><p>We define a brand’s visual language, from its wordmark and typography to the systems that keep it recognizable across every touchpoint.</p></details>
+        <details><summary><span class="mono">02</span><h3>Digital Design</h3><span class="plus" aria-hidden="true"></span></summary><p>We design interfaces around how people use them, taking ideas from early prototypes to cohesive, usable design systems.</p></details>
+        <details><summary><span class="mono">03</span><h3>Web Development</h3><span class="plus" aria-hidden="true"></span></summary><p>We build fast, responsive sites, with motion and interaction designed into the experience from the start.</p></details>
+        <details><summary><span class="mono">04</span><h3>Creative Direction</h3><span class="plus" aria-hidden="true"></span></summary><p>We turn the core idea into a visual direction for campaigns, shoots and digital launches.</p></details>
+      </div>
+    </section>
+    <section class="recognition wrap" aria-labelledby="recognition-title">
+      <p class="eyebrow">Recognition</p><h2 id="recognition-title">Awards.</h2>
+      <ul>
+        <li><strong>Aether Studio</strong><span>Branding &amp; Web Design</span><time datetime="2025">2025</time></li>
+        <li><strong>Nova Collective</strong><span>UI/UX Design</span><time datetime="2025">2025</time></li>
+        <li><strong>Orion Identity</strong><span>Digital Product Design</span><time datetime="2024">2024</time></li>
+        <li><strong>Future Archive</strong><span>Creative Direction</span><time datetime="2024">2024</time></li>
+        <li><strong>Parallel Forms</strong><span>Art Direction</span><time datetime="2023">2023</time></li>
+      </ul>
+    </section>
+    <section class="journal wrap" id="blogs">
+      <div class="section-head" data-reveal><div><p class="eyebrow">Journal</p><h2>Studio <em>notes.</em></h2></div></div>
+      <div class="journal-grid"><details class="note" data-reveal><summary><img src="assets/motion-550.webp" alt="" loading="lazy" decoding="async"><time class="mono" datetime="2026-03-23">March 23, 2026</time><span class="note-title">Design Trends in Motion<span class="plus" aria-hidden="true"></span></span></summary><p>Motion works best when it explains a change. Start with the relationship between two states, then tune timing and easing to make that relationship clear.</p></details>
+      <details class="note" data-reveal><summary><img src="assets/lumina-550.webp" alt="" loading="lazy" decoding="async"><time class="mono" datetime="2026-03-24">March 24, 2026</time><span class="note-title">Exploring Modern Visual Identity<span class="plus" aria-hidden="true"></span></span></summary><p>A flexible identity starts with a few clear rules. Define what people should recognize every time and where the system can change to suit the format.</p></details>
+      <details class="note" data-reveal><summary><img src="assets/velar-550.webp" alt="" loading="lazy" decoding="async"><time class="mono" datetime="2026-03-25">March 25, 2026</time><span class="note-title">The Future of Digital Aesthetics<span class="plus" aria-hidden="true"></span></span></summary><p>As interfaces become easier to generate, distinctiveness increasingly comes from editorial choices such as the type scale, the crop, and what deserves space.</p></details>
+      <details class="note" data-reveal><summary><img src="assets/neura-550.webp" alt="" loading="lazy" decoding="async"><time class="mono" datetime="2026-03-26">March 26, 2026</time><span class="note-title">Designing for User Experience<span class="plus" aria-hidden="true"></span></span></summary><p>Put the next useful action where people expect it. Test the same interaction with keyboard, touch and reduced motion before you refine the details.</p></details></div>
+    </section>
+    <section class="contact" id="contact">
+      <div class="wrap"><p class="eyebrow">New projects</p><h2>Let’s make<br>something <em>bold.</em></h2><a class="pill" href="mailto:hello@portrixe.studio">hello@portrixe.studio <span aria-hidden="true">↗</span></a></div>
+    </section>
+  </main>
+  <footer class="site-footer wrap">
+    <a class="wordmark" href="#home" aria-label="Portrixe home">portrixe<span>®</span></a>
+    <p class="mono">© 2026 Portrixe</p><a class="mono" href="#home">Back to top ↑</a>
+  </footer>
+  <dialog class="project-dialog" aria-labelledby="project-title">
+    <button type="button" class="dialog-close" aria-label="Close project">×</button>
+    <img alt="">
+    <div class="dialog-copy"><p class="eyebrow"></p><h2 id="project-title"></h2><p class="dialog-description"></p><a class="pill" href="mailto:hello@portrixe.studio">Discuss a project ↗</a></div>
+  </dialog>
+</body>
 </html>

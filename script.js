@@ -1,122 +1,109 @@
-const menuToggle = document.querySelector(".menu-toggle");
-const mobileMenu = document.querySelector(".mobile-menu");
+const motion = matchMedia("(prefers-reduced-motion: reduce)");
+const mobile = matchMedia("(max-width: 760px)");
+const menu = document.querySelector(".menu-toggle");
+const nav = document.querySelector("#navigation");
 
-menuToggle.addEventListener("click", () => {
-  const open = menuToggle.classList.toggle("is-open");
-  mobileMenu.classList.toggle("is-open", open);
-  menuToggle.setAttribute("aria-expanded", String(open));
+function closeMenu(returnFocus = false) {
+  menu.setAttribute("aria-expanded", "false");
+  if (returnFocus) menu.focus();
+}
+
+menu.hidden = false;
+menu.addEventListener("click", () => {
+  const isOpen = menu.getAttribute("aria-expanded") === "true";
+  menu.setAttribute("aria-expanded", String(!isOpen));
 });
-
-mobileMenu.querySelectorAll("a").forEach((link) => {
-  link.addEventListener("click", () => {
-    menuToggle.classList.remove("is-open");
-    mobileMenu.classList.remove("is-open");
-    menuToggle.setAttribute("aria-expanded", "false");
-  });
+nav.addEventListener("click", (event) => {
+  const link = event.target.closest("a");
+  if (!link || !mobile.matches) return;
+  closeMenu();
+  const section = document.querySelector(link.hash);
+  section.setAttribute("tabindex", "-1");
+  section.focus({ preventScroll: true });
 });
-
-const slides = Array.from(document.querySelectorAll(".hero-slide"));
-const dots = Array.from(document.querySelectorAll(".hero-dots button"));
-let activeSlide = 0;
-
-const showSlide = (index) => {
-  activeSlide = index;
-  slides.forEach((slide, slideIndex) => slide.classList.toggle("is-active", slideIndex === index));
-  dots.forEach((dot, dotIndex) => dot.classList.toggle("is-active", dotIndex === index));
-};
-
-dots.forEach((dot, index) => dot.addEventListener("click", () => showSlide(index)));
-setInterval(() => showSlide((activeSlide + 1) % slides.length), 6500);
-
-const expertise = document.querySelector(".expertise");
-const expertiseCards = Array.from(document.querySelectorAll(".expertise-card"));
-
-const updateExpertise = () => {
-  const rect = expertise.getBoundingClientRect();
-  const distance = expertise.offsetHeight - window.innerHeight;
-  const progress = distance > 0 ? Math.min(1, Math.max(0, -rect.top / distance)) : 0;
-  const position = progress * (expertiseCards.length - 1);
-
-  expertiseCards.forEach((card, index) => {
-    const offset = index - position;
-    const baseRotations = [-4, 3, -2, 4];
-    const y = Math.min(offset, 3) * 28 - Math.max(0, -offset) * 90;
-    const scale = 1 - Math.max(0, -offset) * 0.055;
-    const rotation = baseRotations[index] + offset * -1.5;
-    card.style.transform = `translate3d(0, ${y}px, 0) rotate(${rotation}deg) scale(${scale})`;
-    card.style.opacity = String(Math.max(0.35, 1 - Math.max(0, offset - 1.25) * 0.22));
-    card.style.zIndex = String(10 + index);
-  });
-};
-
-const aboutHeading = document.querySelector(".about-heading");
-const words = aboutHeading.textContent.trim().split(/\s+/);
-aboutHeading.textContent = "";
-words.forEach((word) => {
-  const span = document.createElement("span");
-  span.className = "word";
-  span.textContent = `${word} `;
-  aboutHeading.appendChild(span);
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && menu.getAttribute("aria-expanded") === "true") closeMenu(true);
 });
+mobile.addEventListener("change", () => closeMenu());
 
-const aboutSection = document.querySelector(".about");
-const aboutImages = Array.from(document.querySelectorAll(".about-image"));
-const stats = document.querySelectorAll("[data-count]");
-let statsAnimated = false;
+const dialog = document.querySelector(".project-dialog");
+const dialogImage = dialog.querySelector("img");
+const dialogTitle = dialog.querySelector("h2");
+const dialogCategory = dialog.querySelector(".eyebrow");
+const dialogDescription = dialog.querySelector(".dialog-description");
+const closeDialog = dialog.querySelector(".dialog-close");
 
-const animateCount = (element) => {
-  const target = Number(element.dataset.count);
-  const duration = 900;
-  const start = performance.now();
-  const tick = (now) => {
-    const progress = Math.min(1, (now - start) / duration);
-    element.textContent = String(Math.round(target * (1 - Math.pow(1 - progress, 3))));
-    if (progress < 1) requestAnimationFrame(tick);
-  };
-  requestAnimationFrame(tick);
-};
-
-const updateScrollEffects = () => {
-  updateExpertise();
-
-  const aboutRect = aboutSection.getBoundingClientRect();
-  const aboutProgress = Math.min(1, Math.max(0, (window.innerHeight - aboutRect.top) / (window.innerHeight + aboutRect.height)));
-  aboutImages.forEach((image, index) => {
-    const speed = [-90, -35, -70][index];
-    image.style.transform = index === 1
-      ? `translate(-50%, ${aboutProgress * speed}px)`
-      : `translateY(${aboutProgress * speed}px)`;
+if (typeof dialog.showModal === "function") {
+  document.querySelectorAll(".project-link").forEach((link) => {
+    link.setAttribute("aria-haspopup", "dialog");
+    link.addEventListener("click", (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const thumbnail = link.querySelector("img");
+      dialogImage.src = link.href;
+      dialogImage.alt = thumbnail.alt;
+      dialogTitle.textContent = link.querySelector("h3").textContent;
+      dialogCategory.textContent = link.querySelector(".project-caption p").textContent;
+      dialogDescription.textContent = link.dataset.description;
+      dialog.showModal();
+      closeDialog.focus();
+    });
   });
-
-  const wordProgress = Math.min(1, Math.max(0, (window.innerHeight * 0.88 - aboutRect.top) / (window.innerHeight * 0.55)));
-  const revealCount = Math.ceil(wordProgress * words.length);
-  words.forEach((word, index) => {
-    word.style.opacity = index < revealCount ? "1" : ".12";
-    word.style.transform = index < revealCount ? "translateY(0)" : "translateY(12px)";
+  closeDialog.addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", (event) => {
+    if (event.target !== dialog) return;
+    const bounds = dialog.getBoundingClientRect();
+    if (event.clientX < bounds.left || event.clientX > bounds.right) dialog.close();
   });
+}
 
-  if (!statsAnimated && aboutRect.top < window.innerHeight * 0.7) {
-    statsAnimated = true;
-    stats.forEach(animateCount);
-  }
-
-  const portrait = document.querySelector(".contact-portrait");
-  const contactRect = portrait.parentElement.getBoundingClientRect();
-  const contactProgress = Math.min(1, Math.max(0, (window.innerHeight - contactRect.top) / (window.innerHeight + contactRect.height)));
-  portrait.style.transform = `translateX(-50%) translateY(${(contactProgress - 0.5) * 70}px) rotate(${-2 + contactProgress * 4}deg)`;
-};
-
-const revealObserver = new IntersectionObserver((entries, observer) => {
-  entries.forEach((entry) => {
-    if (entry.isIntersecting) {
+if (!motion.matches && "IntersectionObserver" in window) {
+  const reveal = new IntersectionObserver((entries, observer) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
       entry.target.classList.add("is-visible");
       observer.unobserve(entry.target);
     }
+  }, { threshold: 0.08 });
+
+  document.querySelectorAll("[data-reveal]").forEach((element) => {
+    if (element.getBoundingClientRect().top < innerHeight) return;
+    element.classList.add("will-reveal");
+    reveal.observe(element);
   });
-}, { threshold: 0.15 });
+}
 
-document.querySelectorAll(".testimonial-image-wrap, .project-image, .insight-card").forEach((element) => revealObserver.observe(element));
+const progress = document.querySelector(".progress");
+let progressFrame = 0;
 
-window.addEventListener("scroll", updateScrollEffects, { passive: true });
-window.addEventListener("resize", updateScrollEffects);
-updateScrollEffects();
+function updateProgress() {
+  progressFrame = 0;
+  const distance = document.documentElement.scrollHeight - innerHeight;
+  const fraction = distance > 0 ? Math.min(1, Math.max(0, scrollY / distance)) : 0;
+  progress.style.transform = `scaleX(${fraction})`;
+}
+
+function requestProgressUpdate() {
+  if (!progressFrame) progressFrame = requestAnimationFrame(updateProgress);
+}
+
+window.addEventListener("scroll", requestProgressUpdate, { passive: true });
+window.addEventListener("resize", requestProgressUpdate);
+document.addEventListener("toggle", requestProgressUpdate, true);
+updateProgress();
+
+const stage = document.querySelector(".hero-stage");
+const finePointer = matchMedia("(pointer: fine)");
+
+stage.addEventListener("pointermove", (event) => {
+  if (motion.matches || !finePointer.matches || event.pointerType === "touch") return;
+  const bounds = stage.getBoundingClientRect();
+  const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+  const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+  stage.style.setProperty("--hero-x", `${x * 26}px`);
+  stage.style.setProperty("--hero-y", `${y * 16}px`);
+});
+stage.addEventListener("pointerleave", () => {
+  stage.style.removeProperty("--hero-x");
+  stage.style.removeProperty("--hero-y");
+});
