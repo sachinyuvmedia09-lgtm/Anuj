@@ -4,10 +4,12 @@ const mobile = matchMedia("(max-width: 900px)");
 const motion = matchMedia("(prefers-reduced-motion: reduce)");
 const main = document.querySelector("main");
 const footer = document.querySelector("footer");
+const menuLinks = [...mobileMenu.querySelectorAll("a")];
 
 function setMenu(open) {
   menuToggle.classList.toggle("is-open", open);
   mobileMenu.classList.toggle("is-open", open);
+  mobileMenu.inert = !open;
   menuToggle.setAttribute("aria-expanded", String(open));
   menuToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
   document.body.classList.toggle("menu-open", open);
@@ -21,11 +23,12 @@ function focusSection(link) {
   target.focus({ preventScroll: true });
 }
 
+mobileMenu.inert = true;
 menuToggle.hidden = false;
 menuToggle.addEventListener("click", () => {
   const open = menuToggle.getAttribute("aria-expanded") === "true";
   setMenu(!open);
-  if (!open) mobileMenu.querySelector("a").focus();
+  if (!open) menuLinks[0].focus({ preventScroll: true });
 });
 mobileMenu.addEventListener("click", (event) => {
   const link = event.target.closest("a");
@@ -40,7 +43,7 @@ document.addEventListener("keydown", (event) => {
     menuToggle.focus();
   }
   if (event.key !== "Tab") return;
-  const lastLink = mobileMenu.querySelector("a:last-child");
+  const lastLink = menuLinks.at(-1);
   if (event.shiftKey && document.activeElement === menuToggle) {
     event.preventDefault();
     lastLink.focus();
@@ -60,8 +63,39 @@ let slideshowTimer = 0;
 let slideshowPaused = false;
 let heroVisible = true;
 let controlsFocused = false;
+let requestedSlide = 0;
+const slideLoads = new Map();
 
-function showSlide(index) {
+function prepareSlide(slide) {
+  if (!slide.dataset.image) return Promise.resolve(true);
+
+  if (!slideLoads.has(slide)) {
+    const source = slide.dataset.image;
+    const image = new Image();
+    image.src = source;
+    const ready = image.decode().then(() => {
+      slide.style.setProperty("--image", `url("${source}")`);
+      delete slide.dataset.image;
+      slideLoads.delete(slide);
+      return true;
+    }, () => {
+      slideLoads.delete(slide);
+      return false;
+    });
+    slideLoads.set(slide, ready);
+  }
+
+  return slideLoads.get(slide);
+}
+
+function canRotate() {
+  return !slideshowPaused && !motion.matches && !document.hidden && heroVisible && !controlsFocused;
+}
+
+async function showSlide(index, automatic = false) {
+  const request = ++requestedSlide;
+  const ready = await prepareSlide(slides[index]);
+  if (!ready || request !== requestedSlide || (automatic && !canRotate())) return;
   activeSlide = index;
   slides.forEach((slide, slideIndex) => slide.classList.toggle("is-active", slideIndex === index));
   dots.forEach((dot, dotIndex) => {
@@ -74,9 +108,9 @@ function showSlide(index) {
 
 function scheduleSlide() {
   clearTimeout(slideshowTimer);
-  if (slideshowPaused || motion.matches || document.hidden || !heroVisible || controlsFocused) return;
-  slideshowTimer = setTimeout(() => {
-    showSlide((activeSlide + 1) % slides.length);
+  if (!canRotate()) return;
+  slideshowTimer = setTimeout(async () => {
+    await showSlide((activeSlide + 1) % slides.length, true);
     scheduleSlide();
   }, 6500);
 }
@@ -89,12 +123,23 @@ function setCarouselPaused(paused) {
 }
 
 dots.forEach((dot, index) => dot.addEventListener("click", () => {
-  showSlide(index);
   setCarouselPaused(true);
+  showSlide(index);
 }));
 pauseButton.addEventListener("click", () => setCarouselPaused(!slideshowPaused));
 pauseButton.hidden = motion.matches;
 const slideControls = hero.querySelector(".hero-dots");
+slideControls.addEventListener("keydown", (event) => {
+  const focusedIndex = dots.indexOf(event.target);
+  if (focusedIndex === -1 || !["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+  event.preventDefault();
+
+  const step = event.key === "ArrowLeft" ? -1 : 1;
+  const next = event.key === "Home" ? 0 : event.key === "End"
+    ? dots.length - 1 : (focusedIndex + step + dots.length) % dots.length;
+  dots[next].focus({ preventScroll: true });
+  dots[next].click();
+});
 slideControls.addEventListener("focusin", () => {
   controlsFocused = true;
   scheduleSlide();
@@ -104,7 +149,11 @@ slideControls.addEventListener("focusout", (event) => {
   controlsFocused = false;
   scheduleSlide();
 });
-document.addEventListener("visibilitychange", scheduleSlide);
+document.addEventListener("visibilitychange", () => {
+  scheduleSlide();
+  contact.classList.toggle("marquee-inactive", document.hidden);
+  queueScrollUpdate();
+});
 scheduleSlide();
 
 const contact = document.querySelector(".contact");
@@ -152,6 +201,12 @@ if (typeof preview.showModal === "function") {
     });
   });
   previewClose.addEventListener("click", () => preview.close());
+  preview.addEventListener("click", (event) => {
+    if (event.target !== preview) return;
+    const bounds = preview.getBoundingClientRect();
+    if (event.clientX < bounds.left || event.clientX > bounds.right ||
+        event.clientY < bounds.top || event.clientY > bounds.bottom) preview.close();
+  });
   preview.querySelector("a").addEventListener("click", (event) => {
     preview.close();
     focusSection(event.currentTarget);
@@ -161,25 +216,41 @@ if (typeof preview.showModal === "function") {
 const expertise = document.querySelector(".expertise");
 const expertiseCards = Array.from(document.querySelectorAll(".expertise-card"));
 
-const updateExpertise = () => {
-  const rect = expertise.getBoundingClientRect();
-  const distance = expertise.offsetHeight - window.innerHeight;
-  const progress = distance > 0 ? Math.min(1, Math.max(0, -rect.top / distance)) : 0;
-  const position = progress * (expertiseCards.length - 1);
-  const activeCard = Math.round(position);
+const cardRotations = [-4, 3, -2, 4];
+let lastStackProgress = -1;
+let lastActiveCard = -1;
+
+const clamp = (value) => Math.min(1, Math.max(0, value));
+const ease = (progress) => progress * progress * (3 - 2 * progress);
+
+function updateExpertise(rect, viewport) {
+  const distance = rect.height - viewport;
+  const progress = distance > 0 ? clamp(-rect.top / distance) : 0;
+  if (progress === lastStackProgress) return;
+  lastStackProgress = progress;
+
+  const rawPosition = progress * (expertiseCards.length - 1);
+  const base = Math.floor(rawPosition);
+  const position = base + ease(rawPosition - base);
+  const active = Math.round(position);
 
   expertiseCards.forEach((card, index) => {
     const offset = index - position;
-    const baseRotations = [-4, 3, -2, 4];
-    const y = Math.min(offset, 3) * 28 - Math.max(0, -offset) * 90;
-    const scale = 1 - Math.max(0, -offset) * 0.055;
-    const rotation = baseRotations[index] + offset * -1.5;
+    const departed = Math.max(0, -offset);
+    const y = offset * 28 - departed * 90;
+    const scale = 1 - departed * 0.055;
+    const rotation = cardRotations[index] - offset * 1.5;
+    const dim = ease(clamp((Math.abs(offset) - 0.16) / 2.5));
+
     card.style.transform = `translate3d(0, ${y}px, 0) rotate(${rotation}deg) scale(${scale})`;
-    const distanceFromActive = Math.abs(index - activeCard);
-    card.style.opacity = String(Math.max(0.35, 1 - distanceFromActive * 0.19));
-    card.style.zIndex = String(10 - distanceFromActive);
+    card.style.opacity = String(1 - dim * 0.5);
+    if (active !== lastActiveCard) {
+      card.style.zIndex = String(10 - Math.abs(index - active));
+    }
   });
-};
+
+  lastActiveCard = active;
+}
 
 const aboutHeading = document.querySelector(".about-heading");
 const headingText = aboutHeading.textContent.trim();
@@ -200,39 +271,55 @@ const stats = document.querySelectorAll("[data-count]");
 let statsAnimated = false;
 let lastRevealCount = -1;
 
-const animateCount = (element) => {
-  const target = Number(element.dataset.count);
-  const duration = 900;
+function animateStats() {
+  const counters = [...stats].map((element) => ({
+    element,
+    target: Number(element.dataset.count),
+    previous: -1
+  }));
   const start = performance.now();
-  const tick = (now) => {
-    const progress = Math.min(1, (now - start) / duration);
-    if (motion.matches) {
-      element.textContent = String(target);
-      return;
+
+  function tick(now) {
+    const progress = motion.matches ? 1 : clamp((now - start) / 900);
+    const eased = 1 - (1 - progress) ** 3;
+    for (const counter of counters) {
+      const value = Math.round(counter.target * eased);
+      if (value === counter.previous) continue;
+      counter.element.textContent = String(value);
+      counter.previous = value;
     }
-    element.textContent = String(Math.round(target * (1 - Math.pow(1 - progress, 3))));
     if (progress < 1) requestAnimationFrame(tick);
-  };
+  }
+
   requestAnimationFrame(tick);
-};
+}
 
 const portrait = document.querySelector(".contact-portrait");
+const imageTravel = [-66, -26, -50];
+let lastAboutProgress = -1;
+let lastContactProgress = -1;
 
-const updateScrollEffects = () => {
-  if (motion.matches) return;
-  updateExpertise();
+function updateScrollEffects() {
+  if (motion.matches || document.hidden) return;
 
+  const viewport = window.innerHeight;
+  const expertiseRect = expertise.getBoundingClientRect();
   const aboutRect = aboutSection.getBoundingClientRect();
-  const aboutProgress = Math.min(1, Math.max(0, (window.innerHeight - aboutRect.top) / (window.innerHeight + aboutRect.height)));
-  aboutImages.forEach((image, index) => {
-    const speed = [-90, -35, -70][index];
-    image.style.transform = index === 1
-      ? `translate(-50%, ${aboutProgress * speed}px)`
-      : `translateY(${aboutProgress * speed}px)`;
-  });
+  const contactRect = contact.getBoundingClientRect();
 
-  const wordProgress = Math.min(1, Math.max(0, (window.innerHeight * 0.88 - aboutRect.top) / (window.innerHeight * 0.55)));
-  const revealCount = Math.ceil(wordProgress * words.length);
+  updateExpertise(expertiseRect, viewport);
+
+  const aboutProgress = clamp((viewport - aboutRect.top) / (viewport + aboutRect.height));
+  if (aboutProgress !== lastAboutProgress) {
+    const scale = mobile.matches ? 0.65 : 1;
+    aboutImages.forEach((image, index) => {
+      image.style.setProperty("--image-travel", `${ease(aboutProgress) * imageTravel[index] * scale}px`);
+    });
+    lastAboutProgress = aboutProgress;
+  }
+
+  const wordProgress = clamp((viewport * 0.88 - aboutRect.top) / (viewport * 0.55));
+  const revealCount = Math.max(lastRevealCount, Math.ceil(wordProgress * words.length));
   if (revealCount !== lastRevealCount) {
     words.forEach((word, index) => {
       word.classList.toggle("word-pending", index >= revealCount);
@@ -240,15 +327,20 @@ const updateScrollEffects = () => {
     lastRevealCount = revealCount;
   }
 
-  if (!statsAnimated && aboutRect.top < window.innerHeight * 0.7) {
+  if (!statsAnimated && aboutRect.top < viewport * 0.7) {
     statsAnimated = true;
-    stats.forEach(animateCount);
+    if (aboutRect.bottom > 0) animateStats();
   }
 
-  const contactRect = portrait.parentElement.getBoundingClientRect();
-  const contactProgress = Math.min(1, Math.max(0, (window.innerHeight - contactRect.top) / (window.innerHeight + contactRect.height)));
-  portrait.style.transform = `translateX(-50%) translateY(${(contactProgress - 0.5) * 70}px) rotate(${-2 + contactProgress * 4}deg)`;
-};
+  const contactProgress = clamp((viewport - contactRect.top) / (viewport + contactRect.height));
+  if (contactProgress !== lastContactProgress) {
+    const eased = ease(contactProgress);
+    const range = mobile.matches ? 28 : 48;
+    portrait.style.setProperty("--portrait-travel", `${(eased - 0.5) * range}px`);
+    portrait.style.setProperty("--portrait-angle", `${-2 + eased * 4}deg`);
+    lastContactProgress = contactProgress;
+  }
+}
 
 if ("IntersectionObserver" in window) {
   document.body.classList.add("has-reveal");
@@ -283,5 +375,9 @@ function updateMotionPreference() {
 
 motion.addEventListener("change", updateMotionPreference);
 window.addEventListener("scroll", queueScrollUpdate, { passive: true });
-window.addEventListener("resize", queueScrollUpdate);
+window.addEventListener("resize", () => {
+  lastAboutProgress = -1;
+  lastContactProgress = -1;
+  queueScrollUpdate();
+});
 updateMotionPreference();
