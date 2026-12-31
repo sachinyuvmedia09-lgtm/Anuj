@@ -92,6 +92,7 @@ function initHeroSlideshow() {
   const pauseButton = hero.querySelector(".hero-pause");
   const slideControls = hero.querySelector(".hero-dots");
   if (!slides.length || dots.length !== slides.length || !pauseButton || !slideControls) return;
+  slideControls.hidden = false;
   let activeSlide = 0;
   let slideshowTimer = 0;
   let slideshowPaused = false;
@@ -216,22 +217,6 @@ function initHeroSlideshow() {
   }, { passive: true });
 }
 
-function initMarquee() {
-  const contact = document.querySelector(".contact");
-  const marqueeToggle = contact?.querySelector(".marquee-toggle");
-  if (!marqueeToggle) return;
-  marqueeToggle.hidden = motion.matches;
-  marqueeToggle.addEventListener("click", () => {
-    const paused = contact.classList.toggle("marquee-paused");
-    marqueeToggle.setAttribute("aria-label", paused ? "Play scrolling text" : "Pause scrolling text");
-    marqueeToggle.firstElementChild.textContent = paused ? "▶" : "Ⅱ";
-  });
-
-  observeViewport(contact, (visible) => contact.classList.toggle("marquee-offscreen", !visible));
-  document.addEventListener("visibilitychange", () => contact.classList.toggle("marquee-inactive", document.hidden));
-  motion.addEventListener("change", () => { marqueeToggle.hidden = motion.matches; });
-}
-
 function initProjectPreview() {
   const preview = document.querySelector(".project-preview");
   if (typeof preview?.showModal !== "function") return;
@@ -339,117 +324,26 @@ function initProjectPreview() {
   window.addEventListener("pagehide", () => video.pause());
 }
 
-/* Measure the original glyphs and line breaks. Every animated slice reuses the same typeset text. */
-function revealText(element, mode) {
-  const original = element.firstChild;
-  if (motion.matches || original?.nodeType !== Node.TEXT_NODE || !original.length) return;
-  const text = original.data;
-  const bounds = element.getBoundingClientRect();
-  const range = document.createRange();
-  const slices = [];
-  const segments = mode === "character" ? text.matchAll(/\S/gu) : text.matchAll(/\S+/gu);
-
-  for (const segment of segments) {
-    range.setStart(original, segment.index);
-    range.setEnd(original, segment.index + segment[0].length);
-    const box = range.getBoundingClientRect();
-    const last = slices.at(-1);
-    if (mode === "line" && last && Math.abs(last.top - box.top) < 1) {
-      last.right = box.right;
-    } else {
-      slices.push({ left: box.left, right: box.right, top: box.top, height: box.height });
-    }
-  }
-  if (!slices.length) return;
-
-  const overlay = document.createElement("span");
-  overlay.className = "type-overlay";
-  overlay.setAttribute("aria-hidden", "true");
-  const ink = getComputedStyle(element).color;
-  element.style.setProperty("--type-ink", ink);
-
-  for (const [index, box] of slices.entries()) {
-    const mask = document.createElement("span");
-    const face = document.createElement("span");
-    mask.className = "type-mask";
-    face.className = "type-face";
-    const x = box.left - bounds.left;
-    const y = box.top - bounds.top;
-    Object.assign(mask.style, {
-      left: `${x}px`, top: `${y}px`, width: `${box.right - box.left}px`, height: `${box.height}px`
-    });
-    Object.assign(face.style, {
-      left: `${-x}px`, top: `${-y}px`, width: `${bounds.width}px`,
-      animationDelay: `${Math.min(index, 14) * (mode === "line" ? 75 : 44)}ms`
-    });
-    face.textContent = text;
-    mask.append(face);
-    overlay.append(mask);
-  }
-  element.append(overlay);
-  element.classList.add("type-revealing");
-
-  function finish() {
-    overlay.remove();
-    element.classList.remove("type-revealing");
-    element.style.removeProperty("--type-ink");
-    window.removeEventListener("resize", finish);
-    motion.removeEventListener("change", finish);
-  }
-
-  window.addEventListener("resize", finish, { once: true });
-  motion.addEventListener("change", finish, { once: true });
-  Promise.allSettled(overlay.getAnimations({ subtree: true }).map((animation) => animation.finished)).then(finish);
-}
-
 function initPageEntrance() {
-  const heroHeading = document.querySelector(".hero h1");
-  if (motion.matches || scrollY > 40) return;
-  if (!heroHeading) {
-    const pageHeading = document.querySelector(".page-heading");
-    if (pageHeading) {
-      document.fonts.ready.then(() => {
-        if (performance.now() < 1250 && scrollY < 40 && !document.hidden) revealText(pageHeading, "character");
-      });
-    }
-    return;
-  }
+  if (motion.matches || scrollY > 40 || document.hidden) return;
+  const heading = document.querySelector(".hero h1, .page-heading");
+  heading?.classList.add("heading-arrives");
+  const slide = document.querySelector(".hero-slide.is-active");
+  if (!slide) return;
+
   document.body.classList.add("has-entrance");
-  document.querySelector(".hero-slide.is-active")?.addEventListener("animationend", () => {
+  slide.addEventListener("animationend", () => {
     document.body.classList.remove("has-entrance");
   }, { once: true });
-  document.fonts.ready.then(() => {
-    if (performance.now() < 1250 && scrollY < 40 && !document.hidden) revealText(heroHeading, "character");
-  });
 }
 
 function initEditorialReveals() {
-  const groups = [
-    [".about-heading", "word"],
-    [".testimonial blockquote", "line"]
-  ];
-  for (const [selector, mode] of groups) {
-    const element = document.querySelector(selector);
-    observeViewport(element, (visible, observer) => {
-      if (!visible) return;
-      observer.disconnect();
-      revealText(element, mode);
-    }, { threshold: 0.22 });
-  }
-
   if (!("IntersectionObserver" in window)) return;
   const effects = [
-    [".about-image", "vertical", 65],
-    [".testimonial-image-wrap", "horizontal", 0],
-    [".testimonial-person", "detail", 0],
-    [".project-image", "vertical", 0],
-    [".project-meta", "detail", 0],
+    [".about-heading", "detail", 0],
     [".portfolio-entry", "detail", 55],
     [".media-card", "detail", 35],
     [".award-row", "detail", 48],
-    [".insight-card", "insight", 52],
-    [".contact-marquee", "vertical", 0],
-    [".contact-portrait", "vertical", 0],
     [".footer-logo", "detail", 0],
     [".footer-row", "detail", 0],
     [".copyright", "detail", 0]
@@ -504,21 +398,16 @@ function initCounters() {
   }, { threshold: 0.4 });
 }
 
-function initScrollEffects() {
-  const expertise = document.querySelector(".expertise");
-  const stack = expertise?.querySelector(".expertise-stack");
-  const label = expertise?.querySelector(".section-label");
+function initExpertiseStack() {
+  const section = document.querySelector(".expertise");
+  const stack = section?.querySelector(".expertise-stack");
+  const label = section?.querySelector(".section-label");
   const cards = [...(stack?.querySelectorAll(".expertise-card") ?? [])];
-  const about = document.querySelector(".about");
-  const aboutImages = [...(about?.querySelectorAll(".about-image") ?? [])];
-  const contact = document.querySelector(".contact");
-  const portrait = contact?.querySelector(".contact-portrait");
-  const movements = [-44, -20, -35];
+  if (!label || !cards.length) return;
+
+  const desktop = matchMedia("(min-width: 901px) and (min-height: 620px) and (prefers-reduced-motion: no-preference)");
   const rotations = [-2, 2, -1.5, 2];
-  const measurements = new Map();
-  const visible = new Set();
-  const sections = [about, expertise, contact].filter(Boolean);
-  const canObserve = "IntersectionObserver" in window;
+  let visible = !("IntersectionObserver" in window);
   let scrollFrame = 0;
   let measureFrame = 0;
   let stackStart = 0;
@@ -527,97 +416,59 @@ function initScrollEffects() {
 
   function measure() {
     measureFrame = 0;
-    const y = scrollY;
-    const viewport = innerHeight;
-    if (stack && label && cards.length && !motion.matches) {
-      const cardHeight = cards[0].offsetHeight;
-      const lead = parseFloat(getComputedStyle(expertise).paddingTop) + label.offsetHeight;
-      const step = Math.max(viewport * 0.55, cardHeight * (mobile.matches ? 1.1 : 1.3));
-      stackDistance = Math.round(step * Math.max(1, cards.length - 1));
-      expertise.style.setProperty("--stack-distance", `${stackDistance}px`);
-      expertise.style.setProperty("--stack-lead", `${lead}px`);
-      stackStart = expertise.getBoundingClientRect().top + y + lead;
-    }
-    for (const section of sections) {
-      const rect = section.getBoundingClientRect();
-      measurements.set(section, { top: rect.top + y, height: rect.height });
-    }
+    document.body.classList.toggle("has-card-stack", desktop.matches);
+    if (!desktop.matches) return;
+    const lead = parseFloat(getComputedStyle(section).paddingTop) + label.offsetHeight;
+    const step = Math.max(innerHeight * .55, cards[0].offsetHeight * 1.3);
+    stackDistance = step * Math.max(1, cards.length - 1);
+    stackStart = section.getBoundingClientRect().top + scrollY + lead;
+    section.style.setProperty("--stack-distance", `${stackDistance}px`);
+    section.style.setProperty("--stack-lead", `${lead}px`);
     previousPosition = -1;
-    queueScrollUpdate();
+    queueUpdate();
+  }
+
+  function update() {
+    scrollFrame = 0;
+    if (!desktop.matches || !visible || document.hidden || !stackDistance) return;
+    const position = clamp((scrollY - stackStart) / stackDistance) * (cards.length - 1);
+    if (position === previousPosition) return;
+    previousPosition = position;
+
+    cards.forEach((card, index) => {
+      const offset = index - position;
+      const departing = ease(clamp((-offset - .12) / .7));
+      const upcoming = clamp(offset / 2);
+      const scale = 1 - Math.max(upcoming, departing) * .06;
+      const shift = upcoming * 45 - departing * 125;
+      card.style.transform = `translate3d(0, ${shift}px, 0) rotate(${rotations[index] ?? 0}deg) scale(${scale})`;
+      card.style.opacity = String((1 - departing) * (1 - upcoming * .35));
+    });
+  }
+
+  function queueUpdate() {
+    if (!scrollFrame && desktop.matches && visible && !document.hidden) {
+      scrollFrame = requestAnimationFrame(update);
+    }
   }
 
   function queueMeasure() {
     if (!measureFrame) measureFrame = requestAnimationFrame(measure);
   }
 
-  function updateExpertise(y) {
-    if (!stackDistance) return;
-    const position = clamp((y - stackStart) / stackDistance) * (cards.length - 1);
-    if (position === previousPosition) return;
-    previousPosition = position;
-
-    // Earlier cards always sit in front. The departing card clears before the next one takes over.
-    cards.forEach((card, index) => {
-      const offset = index - position;
-      const departing = ease(clamp((-offset - 0.12) / 0.7));
-      const upcoming = clamp(offset / 2);
-      const scale = 1 - Math.max(upcoming, departing) * 0.06;
-      const translate = upcoming * (mobile.matches ? 22 : 45) - departing * (mobile.matches ? 65 : 125);
-      const rotation = (rotations[index] ?? 0) * (mobile.matches ? 0.45 : 1);
-      card.style.transform = `translate3d(0, ${translate}px, 0) rotate(${rotation}deg) scale(${scale})`;
-      card.style.opacity = String((1 - departing) * (1 - upcoming * 0.35));
-    });
-  }
-
-  function updateScroll() {
-    scrollFrame = 0;
-    if (motion.matches || document.hidden) return;
-    const y = scrollY;
-    const viewport = innerHeight;
-    if (expertise && (!canObserve || visible.has(expertise))) updateExpertise(y);
-    for (const section of [about, contact]) {
-      if (!section || (canObserve && !visible.has(section))) continue;
-      const geometry = measurements.get(section);
-      if (!geometry) continue;
-      const progress = ease(clamp((viewport + y - geometry.top) / (viewport + geometry.height)));
-      const amplitude = mobile.matches ? 0.66 : 1;
-      if (section === about) {
-        aboutImages.forEach((image, index) => {
-          image.style.setProperty("--image-travel", `${progress * (movements[index] ?? -20) * amplitude}px`);
-        });
-      } else {
-        portrait?.style.setProperty("--portrait-travel", `${(progress - 0.5) * 46 * amplitude}px`);
-        portrait?.style.setProperty("--portrait-angle", `${-2 + progress * 4}deg`);
-      }
-    }
-  }
-
-  function queueScrollUpdate() {
-    if (scrollFrame || motion.matches || document.hidden || (canObserve && !visible.size)) return;
-    scrollFrame = requestAnimationFrame(updateScroll);
-  }
-
   cards.forEach((card, index) => { card.style.zIndex = String(cards.length - index); });
-  for (const section of sections) {
-    observeViewport(section, (inView) => {
-      if (inView) {
-        visible.add(section);
-        queueScrollUpdate();
-      } else {
-        visible.delete(section);
-      }
-    }, { rootMargin: "100px 0px" });
-  }
-  if ("ResizeObserver" in window && document.querySelector("main")) {
+  observeViewport(section, (inView) => {
+    visible = inView;
+    queueUpdate();
+  }, { rootMargin: "100px 0px" });
+  if ("ResizeObserver" in window) {
     const observer = new ResizeObserver(queueMeasure);
     observer.observe(document.querySelector("main"));
-    if (cards[0]) observer.observe(cards[0]);
   }
   window.addEventListener("resize", queueMeasure);
-  window.addEventListener("scroll", queueScrollUpdate, { passive: true });
-  document.addEventListener("visibilitychange", queueScrollUpdate);
-  document.fonts.ready.then(queueMeasure);
-  motion.addEventListener("change", queueMeasure);
+  window.addEventListener("scroll", queueUpdate, { passive: true });
+  document.addEventListener("visibilitychange", queueUpdate);
+  desktop.addEventListener("change", queueMeasure);
   measure();
 }
 
@@ -630,9 +481,8 @@ updateMotionPreference();
 motion.addEventListener("change", updateMotionPreference);
 initNavigation();
 initHeroSlideshow();
-initMarquee();
 initProjectPreview();
 initPageEntrance();
 initEditorialReveals();
 initCounters();
-initScrollEffects();
+initExpertiseStack();

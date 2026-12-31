@@ -7,6 +7,7 @@ on:
       - '*.html'
       - '*.css'
       - '*.js'
+      - 'sitemap.xml'
       - 'assets/**'
       - '.gitattributes'
       - '.github/workflows/pages.yml'
@@ -35,7 +36,7 @@ jobs:
         run: |
           git lfs fsck
           mkdir _site
-          cp index.html design.html video.html contact.html styles.css script.js _site/
+          cp index.html design.html video.html contact.html styles.css script.js sitemap.xml _site/
           cp -r assets _site/
       - uses: actions/upload-pages-artifact@v4
         with:

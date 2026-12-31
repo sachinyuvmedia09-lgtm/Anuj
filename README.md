@@ -27,3 +27,10 @@ Layered Photoshop files that yielded distinct work were flattened for the galler
 ## Git LFS and deployment
 
 Portfolio MP4s are stored in Git LFS. Use `git lfs pull` after cloning if the files were not downloaded automatically. The Pages workflow fetches the videos and publishes the actual MP4s in its static artifact.
+
+
+## Search and performance
+
+`sitemap.xml` lists the four public pages. Each page declares its canonical URL and share metadata. The homepage includes profile structured data. Update these absolute URLs if the site moves to another domain.
+
+The site uses a local Manrope Latin WOFF2 font under the SIL Open Font License. Gallery cards use responsive WebP thumbnails. Image previews request the full-size artwork, and video files are requested only for playback. The cinematic expertise stack is available on larger displays, with normal card flow on narrow or short screens and when reduced motion is enabled.
