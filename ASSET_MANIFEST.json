@@ -1,0 +1,1857 @@
+[
+  {
+    "id": "assets-design-social-posts-career-guidance-alternate-640",
+    "mediaType": "image",
+    "role": "design thumbnail",
+    "path": "assets/design/social-posts/career-guidance-alternate-640.webp",
+    "width": 512,
+    "height": 640,
+    "aspectRatio": "4:5",
+    "formatCategory": "portrait-designs",
+    "thumbnail": null,
+    "poster": null,
+    "projectTitle": null,
+    "portfolioStatus": "excluded at owner request"
+  },
+  {
+    "id": "assets-design-social-posts-career-guidance-alternate-960",
+    "mediaType": "image",
+    "role": "design thumbnail",
+    "path": "assets/design/social-posts/career-guidance-alternate-960.webp",
+    "width": 960,
+    "height": 1200,
+    "aspectRatio": "4:5",
+    "formatCategory": "portrait-designs",
+    "thumbnail": null,
+    "poster": null,
+    "projectTitle": null,
+    "portfolioStatus": "excluded at owner request"
+  },
+  {
+    "id": "assets-design-social-posts-career-guidance-alternate",
+    "mediaType": "image",
+    "role": "design",
+    "path": "assets/design/social-posts/career-guidance-alternate.webp",
+    "width": 1080,
+    "height": 1350,
+    "aspectRatio": "4:5",
+    "formatCategory": "portrait-designs",
+    "thumbnail": "assets/design/social-posts/career-guidance-alternate-640.webp",
+    "poster": null,
+    "projectTitle": "Career Guidance Webinar: Alternate Design",
+    "portfolioStatus": "excluded at owner request"
+  },
+  {
+    "id": "assets-design-social-posts-untitled-1-recovered-640",
+    "mediaType": "image",
+    "role": "thumbnail",
+    "path": "assets/design/social-posts/untitled-1-recovered-640.webp",
+    "width": 512,
+    "height": 640,
+    "aspectRatio": "4:5",
+    "formatCategory": "portrait-designs",
+    "thumbnail": null,
+    "poster": null,
+    "projectTitle": null,
+    "projects": [
+      "design-untitled-1-recovered"
+    ],
+    "portfolioStatus": "excluded at owner request"
+  },
+  {
+    "id": "assets-design-social-posts-untitled-1-recovered-960",
+    "mediaType": "image",
+    "role": "thumbnail",
+    "path": "assets/design/social-posts/untitled-1-recovered-960.webp",
+    "width": 960,
+    "height": 1200,
+    "aspectRatio": "4:5",
+    "formatCategory": "portrait-designs",
+    "thumbnail": null,
+    "poster": null,
+    "projectTitle": null,
+    "projects": [
+      "design-untitled-1-recovered"
+    ],
+    "portfolioStatus": "excluded at owner request"
+  },
+  {
+    "id": "design-untitled-1-recovered",
+    "mediaType": "image",
+    "role": "design",
+    "path": "assets/design/social-posts/untitled-1-recovered.webp",
+    "width": 1080,
+    "height": 1350,
+    "aspectRatio": "4:5",
+    "formatCategory": "portrait-designs",
+    "thumbnail": "assets/design/social-posts/untitled-1-recovered-640.webp",
+    "poster": null,
+    "projectTitle": "Career Guidance Webinar",
+    "portfolioStatus": "excluded at owner request"
+  },
+  {
+    "id": "assets-design-thumbnails-01-trailer-of-concentration-640",
+    "mediaType": "image",
+    "role": "thumbnail",
+    "path": "assets/design/thumbnails/01-trailer-of-concentration-640.webp",
+    "width": 640,
+    "height": 360,
+    "aspectRatio": "16:9",
+    "formatCategory": "youtube-thumbnails",
+    "thumbnail": null,
+    "poster": null,
+    "projectTitle": null,
+    "projects": [
+      "design-01-trailer-of-concentration",
+      "video-01-trailer-of-concentration"
+    ]
+  },
+  {
+    "id": "assets-design-thumbnails-01-trailer-of-concentration-960",
+    "mediaType": "image",
+    "role": "thumbnail",
+    "path": "assets/design/thumbnails/01-trailer-of-concentration-960.webp",
+    "width": 960,
+    "height": 540,
+    "aspectRatio": "16:9",
+    "formatCategory": "youtube-thumbnails",
+    "thumbnail": null,
+    "poster": null,
+    "projectTitle": null,
+    "projects": [
+      "design-01-trailer-of-concentration",
+      "video-01-trailer-of-concentration"
+    ]
+  },
+  {
+    "id": "design-01-trailer-of-concentration",
+    "mediaType": "image",
+    "role": "design",
+    "path": "assets/design/thumbnails/01-trailer-of-concentration.webp",
+    "width": 1920,
+    "height": 1080,
+    "aspectRatio": "16:9",
+    "formatCategory": "youtube-thumbnails",
+    "thumbnail": "assets/design/thumbnails/01-trailer-of-concentration-640.webp",
+    "poster": null,
+    "projectTitle": "OTT India — The Lesson of Concentration",
+    "portfolioStatus": "visible"
+  },
+  {
+    "id": "assets-design-thumbnails-02-21st-century-legends-10-unbreakable-rules-640",
+    "mediaType": "image",
+    "role": "thumbnail",
+    "path": "assets/design/thumbnails/02-21st-century-legends-10-unbreakable-rules-640.webp",
+    "width": 640,
+    "height": 360,
+    "aspectRatio": "16:9",
+    "formatCategory": "youtube-thumbnails",
+    "thumbnail": null,
+    "poster": null,
+    "projectTitle": null,
+    "projects": [
+      "design-02-21st-century-legends-10-unbreakable-rules",
+      "video-02-21st-century-legends-10-unbreakable-rules"
+    ]
+  },
+  {
+    "id": "assets-design-thumbnails-02-21st-century-legends-10-unbreakable-rules-960",
+    "mediaType": "image",
+    "role": "thumbnail",
+    "path": "assets/design/thumbnails/02-21st-century-legends-10-unbreakable-rules-960.webp",
+    "width": 960,
+    "height": 540,
+    "aspectRatio": "16:9",
+    "formatCategory": "youtube-thumbnails",
+    "thumbnail": null,
+    "poster": null,
+    "projectTitle": null,
+    "projects": [
+      "design-02-21st-century-legends-10-unbreakable-rules",
+      "video-02-21st-century-legends-10-unbreakable-rules"
+    ]
+  },
+  {
+    "id": "design-02-21st-century-legends-10-unbreakable-rules",
+    "mediaType": "image",
+    "role": "design",
+    "path": "assets/design/thumbnails/02-21st-century-legends-10-unbreakable-rules.webp",
+    "width": 1280,
+    "height": 720,
+    "aspectRatio": "16:9",
+    "formatCategory": "youtube-thumbnails",
+    "thumbnail": "assets/design/thumbnails/02-21st-century-legends-10-unbreakable-rules-640.webp",
+    "poster": null,
+    "projectTitle": "OTT India — Be OTTian: 10 Rules",
+    "portfolioStatus": "visible"
+  },
+  {
+    "id": "assets-design-thumbnails-03-1000-ways-to-improve-your-digestion-640",
+    "mediaType": "image",
+    "role": "thumbnail",
+    "path": "assets/design/thumbnails/03-1000-ways-to-improve-your-digestion-640.webp",
+    "width": 640,
+    "height": 360,
+    "aspectRatio": "16:9",
+    "formatCategory": "youtube-thumbnails",
+    "thumbnail": null,
+    "poster": null,
+    "projectTitle": null,
+    "projects": [
+      "design-03-1000-ways-to-improve-your-digestion",
+      "video-03-1000-ways-to-improve-your-digestion"
+    ]
+  },
+  {
+    "id": "assets-design-thumbnails-03-1000-ways-to-improve-your-digestion-960",
+    "mediaType": "image",
+    "role": "thumbnail",
+    "path": "assets/design/thumbnails/03-1000-ways-to-improve-your-digestion-960.webp",
+    "width": 960,
+    "height": 540,
+    "aspectRatio": "16:9",
+    "formatCategory": "youtube-thumbnails",
+    "thumbnail": null,
+    "poster": null,
+    "projectTitle": null,
+    "projects": [
+      "design-03-1000-ways-to-improve-your-digestion",
+      "video-03-1000-ways-to-improve-your-digestion"
+    ]
+  },
+  {
+    "id": "design-03-1000-ways-to-improve-your-digestion",
+    "mediaType": "image",
+    "role": "design",
+    "path": "assets/design/thumbnails/03-1000-ways-to-improve-your-digestion.webp",
+    "width": 1600,
+    "height": 900,
+    "aspectRatio": "16:9",
+    "formatCategory": "youtube-thumbnails",
+    "thumbnail": "assets/design/thumbnails/03-1000-ways-to-improve-your-digestion-640.webp",
+    "poster": null,
+    "projectTitle": "OTT India — 1,000 Ways to Improve Your Digestion",
+    "portfolioStatus": "visible"
+  },
+  {
+    "id": "assets-design-thumbnails-04-double-mental-power-in-50-seconds-640",
+    "mediaType": "image",
+    "role": "thumbnail",
+    "path": "assets/design/thumbnails/04-double-mental-power-in-50-seconds-640.webp",
+    "width": 640,
+    "height": 360,
+    "aspectRatio": "16:9",
+    "formatCategory": "youtube-thumbnails",
+    "thumbnail": null,
+    "poster": null,
+    "projectTitle": null,
+    "projects": [
+      "design-04-double-mental-power-in-50-seconds",
+      "video-04-double-mental-power-in-50-seconds"
+    ]
+  },
+  {
+    "id": "assets-design-thumbnails-04-double-mental-power-in-50-seconds-960",
+    "mediaType": "image",
+    "role": "thumbnail",
+    "path": "assets/design/thumbnails/04-double-mental-power-in-50-seconds-960.webp",
+    "width": 960,
+    "height": 540,
+    "aspectRatio": "16:9",
+    "formatCategory": "youtube-thumbnails",
+    "thumbnail": null,
+    "poster": null,
+    "projectTitle": null,
+    "projects": [
+      "design-04-double-mental-power-in-50-seconds",
+      "video-04-double-mental-power-in-50-seconds"
+    ]
+  },
+  {
+    "id": "design-04-double-mental-power-in-50-seconds",
+    "mediaType": "image",
+    "role": "design",
+    "path": "assets/design/thumbnails/04-double-mental-power-in-50-seconds.webp",
+    "width": 1280,
+    "height": 720,
+    "aspectRatio": "16:9",
+    "formatCategory": "youtube-thumbnails",
+    "thumbnail": "assets/design/thumbnails/04-double-mental-power-in-50-seconds-640.webp",
+    "poster": null,
+    "projectTitle": "OTT India — Double Mental Power",
+    "portfolioStatus": "visible"
+  },
+  {
+    "id": "assets-design-thumbnails-05-women-reservation-delimitation-census-640",
+    "mediaType": "image",
+    "role": "thumbnail",
+    "path": "assets/design/thumbnails/05-women-reservation-delimitation-census-640.webp",
+    "width": 640,
+    "height": 360,
+    "aspectRatio": "16:9",
+    "formatCategory": "youtube-thumbnails",
+    "thumbnail": null,
+    "poster": null,
+    "projectTitle": null,
+    "projects": [
+      "design-05-women-reservation-delimitation-census"
+    ]
+  },
+  {
+    "id": "assets-design-thumbnails-05-women-reservation-delimitation-census-960",
+    "mediaType": "image",
+    "role": "thumbnail",
+    "path": "assets/design/thumbnails/05-women-reservation-delimitation-census-960.webp",
+    "width": 960,
+    "height": 540,
+    "aspectRatio": "16:9",
+    "formatCategory": "youtube-thumbnails",
+    "thumbnail": null,
+    "poster": null,
+    "projectTitle": null,
+    "projects": [
+      "design-05-women-reservation-delimitation-census"
+    ]
+  },
+  {
+    "id": "design-05-women-reservation-delimitation-census",
+    "mediaType": "image",
+    "role": "design",
+    "path": "assets/design/thumbnails/05-women-reservation-delimitation-census.webp",
+    "width": 1280,
+    "height": 720,
+    "aspectRatio": "16:9",
+    "formatCategory": "youtube-thumbnails",
+    "thumbnail": "assets/design/thumbnails/05-women-reservation-delimitation-census-640.webp",
+    "poster": null,
+    "projectTitle": "Puneet Sir — Women’s Reservation, Delimitation & Census",
+    "portfolioStatus": "visible"
+  },
+  {
+    "id": "assets-design-thumbnails-06-us-israel-iran-war-modi-warning-640",
+    "mediaType": "image",
+    "role": "thumbnail",
+    "path": "assets/design/thumbnails/06-us-israel-iran-war-modi-warning-640.webp",
+    "width": 640,
+    "height": 360,
+    "aspectRatio": "16:9",
+    "formatCategory": "youtube-thumbnails",
+    "thumbnail": null,
+    "poster": null,
+    "projectTitle": null,
+    "projects": [
+      "design-06-us-israel-iran-war-modi-warning"
+    ]
+  },
+  {
+    "id": "assets-design-thumbnails-06-us-israel-iran-war-modi-warning-960",
+    "mediaType": "image",
+    "role": "thumbnail",
+    "path": "assets/design/thumbnails/06-us-israel-iran-war-modi-warning-960.webp",
+    "width": 960,
+    "height": 540,
+    "aspectRatio": "16:9",
+    "formatCategory": "youtube-thumbnails",
+    "thumbnail": null,
+    "poster": null,
+    "projectTitle": null,
+    "projects": [
+      "design-06-us-israel-iran-war-modi-warning"
+    ]
+  },
+  {
+    "id": "design-06-us-israel-iran-war-modi-warning",
+    "mediaType": "image",
+    "role": "design",
+    "path": "assets/design/thumbnails/06-us-israel-iran-war-modi-warning.webp",
+    "width": 1920,
+    "height": 1080,
+    "aspectRatio": "16:9",
+    "formatCategory": "youtube-thumbnails",
+    "thumbnail": "assets/design/thumbnails/06-us-israel-iran-war-modi-warning-640.webp",
+    "poster": null,
+    "projectTitle": "The 10 Minute Show — Modi’s Warning: Impact of the War",
+    "portfolioStatus": "visible"
+  },
+  {
+    "id": "assets-design-thumbnails-07-the-bihar-scam-640",
+    "mediaType": "image",
+    "role": "thumbnail",
+    "path": "assets/design/thumbnails/07-the-bihar-scam-640.webp",
+    "width": 640,
+    "height": 360,
+    "aspectRatio": "16:9",
+    "formatCategory": "youtube-thumbnails",
+    "thumbnail": null,
+    "poster": null,
+    "projectTitle": null,
+    "projects": [
+      "design-07-the-bihar-scam"
+    ]
+  },
+  {
+    "id": "assets-design-thumbnails-07-the-bihar-scam-960",
+    "mediaType": "image",
+    "role": "thumbnail",
+    "path": "assets/design/thumbnails/07-the-bihar-scam-960.webp",
+    "width": 960,
+    "height": 540,
+    "aspectRatio": "16:9",
+    "formatCategory": "youtube-thumbnails",
+    "thumbnail": null,
+    "poster": null,
+    "projectTitle": null,
+    "projects": [
+      "design-07-the-bihar-scam"
+    ]
+  },
+  {
+    "id": "design-07-the-bihar-scam",
+    "mediaType": "image",
+    "role": "design",
+    "path": "assets/design/thumbnails/07-the-bihar-scam.webp",
+    "width": 1280,
+    "height": 720,
+    "aspectRatio": "16:9",
+    "formatCategory": "youtube-thumbnails",
+    "thumbnail": "assets/design/thumbnails/07-the-bihar-scam-640.webp",
+    "poster": null,
+    "projectTitle": "The Bihar Scam",
+    "portfolioStatus": "visible"
+  },
+  {
+    "id": "assets-design-thumbnails-08-my-new-themes-1-640",
+    "mediaType": "image",
+    "role": "thumbnail",
+    "path": "assets/design/thumbnails/08-my-new-themes-1-640.webp",
+    "width": 640,
+    "height": 360,
+    "aspectRatio": "16:9",
+    "formatCategory": "youtube-thumbnails",
+    "thumbnail": null,
+    "poster": null,
+    "projectTitle": null,
+    "projects": [
+      "design-08-my-new-themes-1"
+    ]
+  },
+  {
+    "id": "assets-design-thumbnails-08-my-new-themes-1-960",
+    "mediaType": "image",
+    "role": "thumbnail",
+    "path": "assets/design/thumbnails/08-my-new-themes-1-960.webp",
+    "width": 960,
+    "height": 540,
+    "aspectRatio": "16:9",
+    "formatCategory": "youtube-thumbnails",
+    "thumbnail": null,
+    "poster": null,
+    "projectTitle": null,
+    "projects": [
+      "design-08-my-new-themes-1"
+    ]
+  },
+  {
+    "id": "design-08-my-new-themes-1",
+    "mediaType": "image",
+    "role": "design",
+    "path": "assets/design/thumbnails/08-my-new-themes-1.webp",
+    "width": 1280,
+    "height": 720,
+    "aspectRatio": "16:9",
+    "formatCategory": "youtube-thumbnails",
+    "thumbnail": "assets/design/thumbnails/08-my-new-themes-1-640.webp",
+    "poster": null,
+    "projectTitle": "What Is the UGC Law?",
+    "portfolioStatus": "visible"
+  },
+  {
+    "id": "assets-design-thumbnails-08-my-new-themes-2-640",
+    "mediaType": "image",
+    "role": "thumbnail",
+    "path": "assets/design/thumbnails/08-my-new-themes-2-640.webp",
+    "width": 640,
+    "height": 360,
+    "aspectRatio": "16:9",
+    "formatCategory": "youtube-thumbnails",
+    "thumbnail": null,
+    "poster": null,
+    "projectTitle": null,
+    "projects": [
+      "design-08-my-new-themes-2"
+    ]
+  },
+  {
+    "id": "assets-design-thumbnails-08-my-new-themes-2-960",
+    "mediaType": "image",
+    "role": "thumbnail",
+    "path": "assets/design/thumbnails/08-my-new-themes-2-960.webp",
+    "width": 960,
+    "height": 540,
+    "aspectRatio": "16:9",
+    "formatCategory": "youtube-thumbnails",
+    "thumbnail": null,
+    "poster": null,
+    "projectTitle": null,
+    "projects": [
+      "design-08-my-new-themes-2"
+    ]
+  },
+  {
+    "id": "design-08-my-new-themes-2",
+    "mediaType": "image",
+    "role": "design",
+    "path": "assets/design/thumbnails/08-my-new-themes-2.webp",
+    "width": 1920,
+    "height": 1080,
+    "aspectRatio": "16:9",
+    "formatCategory": "youtube-thumbnails",
+    "thumbnail": "assets/design/thumbnails/08-my-new-themes-2-640.webp",
+    "poster": null,
+    "projectTitle": "Garjana Series",
+    "portfolioStatus": "visible"
+  },
+  {
+    "id": "assets-design-thumbnails-08-my-new-themes-3-640",
+    "mediaType": "image",
+    "role": "thumbnail",
+    "path": "assets/design/thumbnails/08-my-new-themes-3-640.webp",
+    "width": 640,
+    "height": 360,
+    "aspectRatio": "16:9",
+    "formatCategory": "youtube-thumbnails",
+    "thumbnail": null,
+    "poster": null,
+    "projectTitle": null,
+    "projects": [
+      "design-08-my-new-themes-3"
+    ]
+  },
+  {
+    "id": "assets-design-thumbnails-08-my-new-themes-3-960",
+    "mediaType": "image",
+    "role": "thumbnail",
+    "path": "assets/design/thumbnails/08-my-new-themes-3-960.webp",
+    "width": 960,
+    "height": 540,
+    "aspectRatio": "16:9",
+    "formatCategory": "youtube-thumbnails",
+    "thumbnail": null,
+    "poster": null,
+    "projectTitle": null,
+    "projects": [
+      "design-08-my-new-themes-3"
+    ]
+  },
+  {
+    "id": "design-08-my-new-themes-3",
+    "mediaType": "image",
+    "role": "design",
+    "path": "assets/design/thumbnails/08-my-new-themes-3.webp",
+    "width": 1280,
+    "height": 720,
+    "aspectRatio": "16:9",
+    "formatCategory": "youtube-thumbnails",
+    "thumbnail": "assets/design/thumbnails/08-my-new-themes-3-640.webp",
+    "poster": null,
+    "projectTitle": "Bihar Board 2026: Class 12 Physics",
+    "portfolioStatus": "visible"
+  },
+  {
+    "id": "assets-design-thumbnails-08-my-new-themes-4-640",
+    "mediaType": "image",
+    "role": "thumbnail",
+    "path": "assets/design/thumbnails/08-my-new-themes-4-640.webp",
+    "width": 640,
+    "height": 360,
+    "aspectRatio": "16:9",
+    "formatCategory": "youtube-thumbnails",
+    "thumbnail": null,
+    "poster": null,
+    "projectTitle": null,
+    "projects": [
+      "design-08-my-new-themes-4"
+    ]
+  },
+  {
+    "id": "assets-design-thumbnails-08-my-new-themes-4-960",
+    "mediaType": "image",
+    "role": "thumbnail",
+    "path": "assets/design/thumbnails/08-my-new-themes-4-960.webp",
+    "width": 960,
+    "height": 540,
+    "aspectRatio": "16:9",
+    "formatCategory": "youtube-thumbnails",
+    "thumbnail": null,
+    "poster": null,
+    "projectTitle": null,
+    "projects": [
+      "design-08-my-new-themes-4"
+    ]
+  },
+  {
+    "id": "design-08-my-new-themes-4",
+    "mediaType": "image",
+    "role": "design",
+    "path": "assets/design/thumbnails/08-my-new-themes-4.webp",
+    "width": 1280,
+    "height": 720,
+    "aspectRatio": "16:9",
+    "formatCategory": "youtube-thumbnails",
+    "thumbnail": "assets/design/thumbnails/08-my-new-themes-4-640.webp",
+    "poster": null,
+    "projectTitle": "NDA 2 Exam Special: Maths Maha Marathon",
+    "portfolioStatus": "visible"
+  },
+  {
+    "id": "assets-design-thumbnails-09-ed-tech-thumbnail-1-640",
+    "mediaType": "image",
+    "role": "thumbnail",
+    "path": "assets/design/thumbnails/09-ed-tech-thumbnail-1-640.webp",
+    "width": 640,
+    "height": 360,
+    "aspectRatio": "16:9",
+    "formatCategory": "youtube-thumbnails",
+    "thumbnail": null,
+    "poster": null,
+    "projectTitle": null,
+    "projects": [
+      "design-09-ed-tech-thumbnail-1"
+    ]
+  },
+  {
+    "id": "assets-design-thumbnails-09-ed-tech-thumbnail-1-960",
+    "mediaType": "image",
+    "role": "thumbnail",
+    "path": "assets/design/thumbnails/09-ed-tech-thumbnail-1-960.webp",
+    "width": 960,
+    "height": 540,
+    "aspectRatio": "16:9",
+    "formatCategory": "youtube-thumbnails",
+    "thumbnail": null,
+    "poster": null,
+    "projectTitle": null,
+    "projects": [
+      "design-09-ed-tech-thumbnail-1"
+    ]
+  },
+  {
+    "id": "design-09-ed-tech-thumbnail-1",
+    "mediaType": "image",
+    "role": "design",
+    "path": "assets/design/thumbnails/09-ed-tech-thumbnail-1.webp",
+    "width": 1280,
+    "height": 720,
+    "aspectRatio": "16:9",
+    "formatCategory": "youtube-thumbnails",
+    "thumbnail": "assets/design/thumbnails/09-ed-tech-thumbnail-1-640.webp",
+    "poster": null,
+    "projectTitle": "Bihar Matric 2026: Science Exam Papers",
+    "portfolioStatus": "visible"
+  },
+  {
+    "id": "assets-design-thumbnails-09-ed-tech-thumbnail-2-640",
+    "mediaType": "image",
+    "role": "thumbnail",
+    "path": "assets/design/thumbnails/09-ed-tech-thumbnail-2-640.webp",
+    "width": 640,
+    "height": 360,
+    "aspectRatio": "16:9",
+    "formatCategory": "youtube-thumbnails",
+    "thumbnail": null,
+    "poster": null,
+    "projectTitle": null,
+    "projects": [
+      "design-09-ed-tech-thumbnail-2"
+    ]
+  },
+  {
+    "id": "assets-design-thumbnails-09-ed-tech-thumbnail-2-960",
+    "mediaType": "image",
+    "role": "thumbnail",
+    "path": "assets/design/thumbnails/09-ed-tech-thumbnail-2-960.webp",
+    "width": 960,
+    "height": 540,
+    "aspectRatio": "16:9",
+    "formatCategory": "youtube-thumbnails",
+    "thumbnail": null,
+    "poster": null,
+    "projectTitle": null,
+    "projects": [
+      "design-09-ed-tech-thumbnail-2"
+    ]
+  },
+  {
+    "id": "design-09-ed-tech-thumbnail-2",
+    "mediaType": "image",
+    "role": "design",
+    "path": "assets/design/thumbnails/09-ed-tech-thumbnail-2.webp",
+    "width": 1280,
+    "height": 720,
+    "aspectRatio": "16:9",
+    "formatCategory": "youtube-thumbnails",
+    "thumbnail": "assets/design/thumbnails/09-ed-tech-thumbnail-2-640.webp",
+    "poster": null,
+    "projectTitle": "Super 100 Legends: Most VVI Objectives",
+    "portfolioStatus": "visible"
+  },
+  {
+    "id": "assets-design-thumbnails-10-my-ai-thumbnail-creation-1-640",
+    "mediaType": "image",
+    "role": "thumbnail",
+    "path": "assets/design/thumbnails/10-my-ai-thumbnail-creation-1-640.webp",
+    "width": 640,
+    "height": 360,
+    "aspectRatio": "16:9",
+    "formatCategory": "youtube-thumbnails",
+    "thumbnail": null,
+    "poster": null,
+    "projectTitle": null,
+    "projects": [
+      "design-10-my-ai-thumbnail-creation-1"
+    ]
+  },
+  {
+    "id": "assets-design-thumbnails-10-my-ai-thumbnail-creation-1-960",
+    "mediaType": "image",
+    "role": "thumbnail",
+    "path": "assets/design/thumbnails/10-my-ai-thumbnail-creation-1-960.webp",
+    "width": 960,
+    "height": 540,
+    "aspectRatio": "16:9",
+    "formatCategory": "youtube-thumbnails",
+    "thumbnail": null,
+    "poster": null,
+    "projectTitle": null,
+    "projects": [
+      "design-10-my-ai-thumbnail-creation-1"
+    ]
+  },
+  {
+    "id": "design-10-my-ai-thumbnail-creation-1",
+    "mediaType": "image",
+    "role": "design",
+    "path": "assets/design/thumbnails/10-my-ai-thumbnail-creation-1.webp",
+    "width": 1599,
+    "height": 899,
+    "aspectRatio": "1599:899",
+    "formatCategory": "youtube-thumbnails",
+    "thumbnail": "assets/design/thumbnails/10-my-ai-thumbnail-creation-1-640.webp",
+    "poster": null,
+    "projectTitle": "Bihar Matric 2026: Physics Maha Tandav",
+    "portfolioStatus": "visible"
+  },
+  {
+    "id": "assets-design-thumbnails-10-my-ai-thumbnail-creation-2-640",
+    "mediaType": "image",
+    "role": "thumbnail",
+    "path": "assets/design/thumbnails/10-my-ai-thumbnail-creation-2-640.webp",
+    "width": 640,
+    "height": 360,
+    "aspectRatio": "16:9",
+    "formatCategory": "youtube-thumbnails",
+    "thumbnail": null,
+    "poster": null,
+    "projectTitle": null,
+    "projects": [
+      "design-10-my-ai-thumbnail-creation-2"
+    ]
+  },
+  {
+    "id": "assets-design-thumbnails-10-my-ai-thumbnail-creation-2-960",
+    "mediaType": "image",
+    "role": "thumbnail",
+    "path": "assets/design/thumbnails/10-my-ai-thumbnail-creation-2-960.webp",
+    "width": 960,
+    "height": 540,
+    "aspectRatio": "16:9",
+    "formatCategory": "youtube-thumbnails",
+    "thumbnail": null,
+    "poster": null,
+    "projectTitle": null,
+    "projects": [
+      "design-10-my-ai-thumbnail-creation-2"
+    ]
+  },
+  {
+    "id": "design-10-my-ai-thumbnail-creation-2",
+    "mediaType": "image",
+    "role": "design",
+    "path": "assets/design/thumbnails/10-my-ai-thumbnail-creation-2.webp",
+    "width": 1280,
+    "height": 720,
+    "aspectRatio": "16:9",
+    "formatCategory": "youtube-thumbnails",
+    "thumbnail": "assets/design/thumbnails/10-my-ai-thumbnail-creation-2-640.webp",
+    "poster": null,
+    "projectTitle": "Meghdoot Series: Air Force Batch Launch",
+    "portfolioStatus": "visible"
+  },
+  {
+    "id": "assets-design-thumbnails-10-my-ai-thumbnail-creation-3-640",
+    "mediaType": "image",
+    "role": "thumbnail",
+    "path": "assets/design/thumbnails/10-my-ai-thumbnail-creation-3-640.webp",
+    "width": 640,
+    "height": 360,
+    "aspectRatio": "16:9",
+    "formatCategory": "youtube-thumbnails",
+    "thumbnail": null,
+    "poster": null,
+    "projectTitle": null,
+    "projects": [
+      "design-10-my-ai-thumbnail-creation-3"
+    ]
+  },
+  {
+    "id": "assets-design-thumbnails-10-my-ai-thumbnail-creation-3-960",
+    "mediaType": "image",
+    "role": "thumbnail",
+    "path": "assets/design/thumbnails/10-my-ai-thumbnail-creation-3-960.webp",
+    "width": 960,
+    "height": 540,
+    "aspectRatio": "16:9",
+    "formatCategory": "youtube-thumbnails",
+    "thumbnail": null,
+    "poster": null,
+    "projectTitle": null,
+    "projects": [
+      "design-10-my-ai-thumbnail-creation-3"
+    ]
+  },
+  {
+    "id": "design-10-my-ai-thumbnail-creation-3",
+    "mediaType": "image",
+    "role": "design",
+    "path": "assets/design/thumbnails/10-my-ai-thumbnail-creation-3.webp",
+    "width": 1280,
+    "height": 720,
+    "aspectRatio": "16:9",
+    "formatCategory": "youtube-thumbnails",
+    "thumbnail": "assets/design/thumbnails/10-my-ai-thumbnail-creation-3-640.webp",
+    "poster": null,
+    "projectTitle": "Class 10 Complete Grammar: English vs Hindi",
+    "portfolioStatus": "visible"
+  },
+  {
+    "id": "assets-design-thumbnails-11-for-next-topper-ed-tech-industry-640",
+    "mediaType": "image",
+    "role": "thumbnail",
+    "path": "assets/design/thumbnails/11-for-next-topper-ed-tech-industry-640.webp",
+    "width": 640,
+    "height": 360,
+    "aspectRatio": "16:9",
+    "formatCategory": "youtube-thumbnails",
+    "thumbnail": null,
+    "poster": null,
+    "projectTitle": null,
+    "projects": [
+      "design-11-for-next-topper-ed-tech-industry"
+    ]
+  },
+  {
+    "id": "assets-design-thumbnails-11-for-next-topper-ed-tech-industry-960",
+    "mediaType": "image",
+    "role": "thumbnail",
+    "path": "assets/design/thumbnails/11-for-next-topper-ed-tech-industry-960.webp",
+    "width": 960,
+    "height": 540,
+    "aspectRatio": "16:9",
+    "formatCategory": "youtube-thumbnails",
+    "thumbnail": null,
+    "poster": null,
+    "projectTitle": null,
+    "projects": [
+      "design-11-for-next-topper-ed-tech-industry"
+    ]
+  },
+  {
+    "id": "design-11-for-next-topper-ed-tech-industry",
+    "mediaType": "image",
+    "role": "design",
+    "path": "assets/design/thumbnails/11-for-next-topper-ed-tech-industry.webp",
+    "width": 1280,
+    "height": 720,
+    "aspectRatio": "16:9",
+    "formatCategory": "youtube-thumbnails",
+    "thumbnail": "assets/design/thumbnails/11-for-next-topper-ed-tech-industry-640.webp",
+    "poster": null,
+    "projectTitle": "Next Toppers — Class 10 Battle: SST vs Science",
+    "portfolioStatus": "visible"
+  },
+  {
+    "id": "assets-design-thumbnails-12-gaming-thumbnail-640",
+    "mediaType": "image",
+    "role": "thumbnail",
+    "path": "assets/design/thumbnails/12-gaming-thumbnail-640.webp",
+    "width": 640,
+    "height": 360,
+    "aspectRatio": "16:9",
+    "formatCategory": "youtube-thumbnails",
+    "thumbnail": null,
+    "poster": null,
+    "projectTitle": null,
+    "projects": [
+      "design-12-gaming-thumbnail"
+    ]
+  },
+  {
+    "id": "assets-design-thumbnails-12-gaming-thumbnail-960",
+    "mediaType": "image",
+    "role": "thumbnail",
+    "path": "assets/design/thumbnails/12-gaming-thumbnail-960.webp",
+    "width": 960,
+    "height": 540,
+    "aspectRatio": "16:9",
+    "formatCategory": "youtube-thumbnails",
+    "thumbnail": null,
+    "poster": null,
+    "projectTitle": null,
+    "projects": [
+      "design-12-gaming-thumbnail"
+    ]
+  },
+  {
+    "id": "design-12-gaming-thumbnail",
+    "mediaType": "image",
+    "role": "design",
+    "path": "assets/design/thumbnails/12-gaming-thumbnail.webp",
+    "width": 1280,
+    "height": 720,
+    "aspectRatio": "16:9",
+    "formatCategory": "youtube-thumbnails",
+    "thumbnail": "assets/design/thumbnails/12-gaming-thumbnail-640.webp",
+    "poster": null,
+    "projectTitle": "MFS Jungly — New Lucky Spin: Live Opening",
+    "portfolioStatus": "visible"
+  },
+  {
+    "id": "assets-favicon",
+    "mediaType": "image",
+    "role": "site asset",
+    "path": "assets/favicon.png",
+    "width": 64,
+    "height": 64,
+    "aspectRatio": "1:1",
+    "formatCategory": null,
+    "thumbnail": null,
+    "poster": null,
+    "projectTitle": null
+  },
+  {
+    "id": "assets-posters-client-work-17-client-work-1",
+    "mediaType": "image",
+    "role": "poster",
+    "path": "assets/posters/client-work/17-client-work-1.webp",
+    "width": 360,
+    "height": 640,
+    "aspectRatio": "9:16",
+    "formatCategory": "reels-shorts",
+    "thumbnail": null,
+    "poster": null,
+    "projectTitle": null,
+    "projects": [
+      "video-17-client-work-1"
+    ]
+  },
+  {
+    "id": "assets-posters-client-work-18-client-work-2",
+    "mediaType": "image",
+    "role": "poster",
+    "path": "assets/posters/client-work/18-client-work-2.webp",
+    "width": 640,
+    "height": 360,
+    "aspectRatio": "16:9",
+    "formatCategory": "landscape-videos",
+    "thumbnail": null,
+    "poster": null,
+    "projectTitle": null,
+    "projects": [
+      "video-18-client-work-2"
+    ]
+  },
+  {
+    "id": "assets-posters-editing-10-video-editing-1",
+    "mediaType": "image",
+    "role": "poster",
+    "path": "assets/posters/editing/10-video-editing-1.webp",
+    "width": 640,
+    "height": 360,
+    "aspectRatio": "16:9",
+    "formatCategory": "landscape-videos",
+    "thumbnail": null,
+    "poster": null,
+    "projectTitle": null,
+    "projects": [
+      "video-10-video-editing-1"
+    ]
+  },
+  {
+    "id": "assets-posters-editing-11-video-editing-2",
+    "mediaType": "image",
+    "role": "poster",
+    "path": "assets/posters/editing/11-video-editing-2.webp",
+    "width": 640,
+    "height": 360,
+    "aspectRatio": "16:9",
+    "formatCategory": "landscape-videos",
+    "thumbnail": null,
+    "poster": null,
+    "projectTitle": null,
+    "projects": [
+      "video-11-video-editing-2"
+    ]
+  },
+  {
+    "id": "assets-posters-editing-12-video-editing-3",
+    "mediaType": "image",
+    "role": "poster",
+    "path": "assets/posters/editing/12-video-editing-3.webp",
+    "width": 640,
+    "height": 360,
+    "aspectRatio": "16:9",
+    "formatCategory": "landscape-videos",
+    "thumbnail": null,
+    "poster": null,
+    "projectTitle": null,
+    "projects": [
+      "video-12-video-editing-3"
+    ]
+  },
+  {
+    "id": "assets-posters-editing-13-video-editing-v1",
+    "mediaType": "image",
+    "role": "poster",
+    "path": "assets/posters/editing/13-video-editing-v1.webp",
+    "width": 640,
+    "height": 360,
+    "aspectRatio": "16:9",
+    "formatCategory": "landscape-videos",
+    "thumbnail": null,
+    "poster": null,
+    "projectTitle": null,
+    "projects": [
+      "video-13-video-editing-v1"
+    ]
+  },
+  {
+    "id": "assets-posters-editing-14-video-editing-v2",
+    "mediaType": "image",
+    "role": "poster",
+    "path": "assets/posters/editing/14-video-editing-v2.webp",
+    "width": 640,
+    "height": 360,
+    "aspectRatio": "16:9",
+    "formatCategory": "landscape-videos",
+    "thumbnail": null,
+    "poster": null,
+    "projectTitle": null,
+    "projects": [
+      "video-14-video-editing-v2"
+    ]
+  },
+  {
+    "id": "assets-posters-featured-01-trailer-of-concentration",
+    "mediaType": "image",
+    "role": "poster",
+    "path": "assets/posters/featured/01-trailer-of-concentration.webp",
+    "width": 640,
+    "height": 360,
+    "aspectRatio": "16:9",
+    "formatCategory": "landscape-videos",
+    "thumbnail": null,
+    "poster": null,
+    "projectTitle": null,
+    "projects": [
+      "video-01-trailer-of-concentration"
+    ]
+  },
+  {
+    "id": "assets-posters-featured-02-21st-century-legends-10-unbreakable-rules",
+    "mediaType": "image",
+    "role": "poster",
+    "path": "assets/posters/featured/02-21st-century-legends-10-unbreakable-rules.webp",
+    "width": 640,
+    "height": 360,
+    "aspectRatio": "16:9",
+    "formatCategory": "landscape-videos",
+    "thumbnail": null,
+    "poster": null,
+    "projectTitle": null,
+    "projects": [
+      "video-02-21st-century-legends-10-unbreakable-rules"
+    ]
+  },
+  {
+    "id": "assets-posters-featured-03-1000-ways-to-improve-your-digestion",
+    "mediaType": "image",
+    "role": "poster",
+    "path": "assets/posters/featured/03-1000-ways-to-improve-your-digestion.webp",
+    "width": 640,
+    "height": 360,
+    "aspectRatio": "16:9",
+    "formatCategory": "landscape-videos",
+    "thumbnail": null,
+    "poster": null,
+    "projectTitle": null,
+    "projects": [
+      "video-03-1000-ways-to-improve-your-digestion"
+    ]
+  },
+  {
+    "id": "assets-posters-featured-04-double-mental-power-in-50-seconds",
+    "mediaType": "image",
+    "role": "poster",
+    "path": "assets/posters/featured/04-double-mental-power-in-50-seconds.webp",
+    "width": 640,
+    "height": 360,
+    "aspectRatio": "16:9",
+    "formatCategory": "landscape-videos",
+    "thumbnail": null,
+    "poster": null,
+    "projectTitle": null,
+    "projects": [
+      "video-04-double-mental-power-in-50-seconds"
+    ]
+  },
+  {
+    "id": "assets-posters-motion-2-may-secret-smm-motion-graphic-posting-design-final",
+    "mediaType": "image",
+    "role": "poster",
+    "path": "assets/posters/motion/2-may-secret-smm-motion-graphic-posting-design-final.webp",
+    "width": 360,
+    "height": 640,
+    "aspectRatio": "9:16",
+    "formatCategory": "reels-shorts",
+    "thumbnail": null,
+    "poster": null,
+    "projectTitle": null,
+    "projects": [
+      "video-2-may-secret-smm-motion-graphic-posting-design-final"
+    ]
+  },
+  {
+    "id": "assets-posters-motion-draft-1-savage-perfume-composition",
+    "mediaType": "image",
+    "role": "poster",
+    "path": "assets/posters/motion/draft-1-savage-perfume-composition.webp",
+    "width": 360,
+    "height": 640,
+    "aspectRatio": "9:16",
+    "formatCategory": "reels-shorts",
+    "thumbnail": null,
+    "poster": null,
+    "projectTitle": null,
+    "projects": [
+      "video-draft-1-savage-perfume-composition"
+    ]
+  },
+  {
+    "id": "assets-posters-motion-final-ice-runway-21s-1440p",
+    "mediaType": "image",
+    "role": "poster",
+    "path": "assets/posters/motion/final-ice-runway-21s-1440p.webp",
+    "width": 360,
+    "height": 640,
+    "aspectRatio": "9:16",
+    "formatCategory": "reels-shorts",
+    "thumbnail": null,
+    "poster": null,
+    "projectTitle": null,
+    "projects": [
+      "video-final-ice-runway-21s-1440p"
+    ]
+  },
+  {
+    "id": "assets-posters-motion-final-rough-540",
+    "mediaType": "image",
+    "role": "poster",
+    "path": "assets/posters/motion/final-rough-540.webp",
+    "width": 360,
+    "height": 640,
+    "aspectRatio": "9:16",
+    "formatCategory": "reels-shorts",
+    "thumbnail": null,
+    "poster": null,
+    "projectTitle": null,
+    "projects": [
+      "video-final-rough-540"
+    ]
+  },
+  {
+    "id": "assets-posters-portfolio-01-about-portfolio",
+    "mediaType": "image",
+    "role": "poster",
+    "path": "assets/posters/portfolio/01-about-portfolio.webp",
+    "width": 640,
+    "height": 360,
+    "aspectRatio": "16:9",
+    "formatCategory": "landscape-videos",
+    "thumbnail": null,
+    "poster": null,
+    "projectTitle": null,
+    "projects": [
+      "video-01-about-portfolio"
+    ]
+  },
+  {
+    "id": "assets-posters-portfolio-19-connect-with-me",
+    "mediaType": "image",
+    "role": "poster",
+    "path": "assets/posters/portfolio/19-connect-with-me.webp",
+    "width": 360,
+    "height": 640,
+    "aspectRatio": "9:16",
+    "formatCategory": "reels-shorts",
+    "thumbnail": null,
+    "poster": null,
+    "projectTitle": null,
+    "projects": [
+      "video-19-connect-with-me"
+    ]
+  },
+  {
+    "id": "assets-posters-samples-06-sample-work-1",
+    "mediaType": "image",
+    "role": "poster",
+    "path": "assets/posters/samples/06-sample-work-1.webp",
+    "width": 360,
+    "height": 640,
+    "aspectRatio": "9:16",
+    "formatCategory": "reels-shorts",
+    "thumbnail": null,
+    "poster": null,
+    "projectTitle": null,
+    "projects": [
+      "video-06-sample-work-1"
+    ]
+  },
+  {
+    "id": "assets-posters-samples-07-sample-work-2",
+    "mediaType": "image",
+    "role": "poster",
+    "path": "assets/posters/samples/07-sample-work-2.webp",
+    "width": 360,
+    "height": 640,
+    "aspectRatio": "9:16",
+    "formatCategory": "reels-shorts",
+    "thumbnail": null,
+    "poster": null,
+    "projectTitle": null,
+    "projects": [
+      "video-07-sample-work-2"
+    ]
+  },
+  {
+    "id": "assets-posters-samples-08-sample-work-3",
+    "mediaType": "image",
+    "role": "poster",
+    "path": "assets/posters/samples/08-sample-work-3.webp",
+    "width": 360,
+    "height": 640,
+    "aspectRatio": "9:16",
+    "formatCategory": "reels-shorts",
+    "thumbnail": null,
+    "poster": null,
+    "projectTitle": null,
+    "projects": [
+      "video-08-sample-work-3"
+    ]
+  },
+  {
+    "id": "assets-posters-samples-09-sample-work-4",
+    "mediaType": "image",
+    "role": "poster",
+    "path": "assets/posters/samples/09-sample-work-4.webp",
+    "width": 360,
+    "height": 640,
+    "aspectRatio": "9:16",
+    "formatCategory": "reels-shorts",
+    "thumbnail": null,
+    "poster": null,
+    "projectTitle": null,
+    "projects": [
+      "video-09-sample-work-4"
+    ]
+  },
+  {
+    "id": "assets-posters-shorts-02-shorts-editing-1",
+    "mediaType": "image",
+    "role": "poster",
+    "path": "assets/posters/shorts/02-shorts-editing-1.webp",
+    "width": 360,
+    "height": 640,
+    "aspectRatio": "9:16",
+    "formatCategory": "reels-shorts",
+    "thumbnail": null,
+    "poster": null,
+    "projectTitle": null,
+    "projects": [
+      "video-02-shorts-editing-1"
+    ]
+  },
+  {
+    "id": "assets-posters-shorts-03-shorts-editing-2",
+    "mediaType": "image",
+    "role": "poster",
+    "path": "assets/posters/shorts/03-shorts-editing-2.webp",
+    "width": 360,
+    "height": 640,
+    "aspectRatio": "9:16",
+    "formatCategory": "reels-shorts",
+    "thumbnail": null,
+    "poster": null,
+    "projectTitle": null,
+    "projects": [
+      "video-03-shorts-editing-2"
+    ]
+  },
+  {
+    "id": "assets-posters-shorts-04-shorts-editing-3",
+    "mediaType": "image",
+    "role": "poster",
+    "path": "assets/posters/shorts/04-shorts-editing-3.webp",
+    "width": 360,
+    "height": 640,
+    "aspectRatio": "9:16",
+    "formatCategory": "reels-shorts",
+    "thumbnail": null,
+    "poster": null,
+    "projectTitle": null,
+    "projects": [
+      "video-04-shorts-editing-3"
+    ]
+  },
+  {
+    "id": "assets-posters-shorts-05-shorts-editing-4",
+    "mediaType": "image",
+    "role": "poster",
+    "path": "assets/posters/shorts/05-shorts-editing-4.webp",
+    "width": 360,
+    "height": 640,
+    "aspectRatio": "9:16",
+    "formatCategory": "reels-shorts",
+    "thumbnail": null,
+    "poster": null,
+    "projectTitle": null,
+    "projects": [
+      "video-05-shorts-editing-4"
+    ]
+  },
+  {
+    "id": "assets-posters-trailers-15-video-trailer-1",
+    "mediaType": "image",
+    "role": "poster",
+    "path": "assets/posters/trailers/15-video-trailer-1.webp",
+    "width": 640,
+    "height": 360,
+    "aspectRatio": "16:9",
+    "formatCategory": "landscape-videos",
+    "thumbnail": null,
+    "poster": null,
+    "projectTitle": null,
+    "projects": [
+      "video-15-video-trailer-1"
+    ]
+  },
+  {
+    "id": "assets-posters-trailers-16-video-trailer-2",
+    "mediaType": "image",
+    "role": "poster",
+    "path": "assets/posters/trailers/16-video-trailer-2.webp",
+    "width": 640,
+    "height": 360,
+    "aspectRatio": "16:9",
+    "formatCategory": "landscape-videos",
+    "thumbnail": null,
+    "poster": null,
+    "projectTitle": null,
+    "projects": [
+      "video-16-video-trailer-2"
+    ]
+  },
+  {
+    "id": "video-17-client-work-1",
+    "mediaType": "video",
+    "role": "video",
+    "path": "assets/video/client-work/17-client-work-1.mp4",
+    "width": 1080,
+    "height": 1920,
+    "rotation": 0,
+    "sampleAspectRatio": "1:1",
+    "aspectRatio": "9:16",
+    "formatCategory": "reels-shorts",
+    "thumbnail": "assets/posters/client-work/17-client-work-1.webp",
+    "poster": "assets/posters/client-work/17-client-work-1.webp",
+    "projectTitle": "Vitamin B12 Explainer",
+    "portfolioStatus": "visible"
+  },
+  {
+    "id": "video-18-client-work-2",
+    "mediaType": "video",
+    "role": "video",
+    "path": "assets/video/client-work/18-client-work-2.mp4",
+    "width": 1920,
+    "height": 1080,
+    "rotation": 0,
+    "sampleAspectRatio": "1:1",
+    "aspectRatio": "16:9",
+    "formatCategory": "landscape-videos",
+    "thumbnail": "assets/posters/client-work/18-client-work-2.webp",
+    "poster": "assets/posters/client-work/18-client-work-2.webp",
+    "projectTitle": "Under Accumulators of Wealth",
+    "portfolioStatus": "visible"
+  },
+  {
+    "id": "video-10-video-editing-1",
+    "mediaType": "video",
+    "role": "video",
+    "path": "assets/video/editing/10-video-editing-1.mp4",
+    "width": 1920,
+    "height": 1080,
+    "rotation": 0,
+    "sampleAspectRatio": "1:1",
+    "aspectRatio": "16:9",
+    "formatCategory": "landscape-videos",
+    "thumbnail": "assets/posters/editing/10-video-editing-1.webp",
+    "poster": "assets/posters/editing/10-video-editing-1.webp",
+    "projectTitle": "OTT India — India: Documentary-Style Edit",
+    "portfolioStatus": "visible"
+  },
+  {
+    "id": "video-11-video-editing-2",
+    "mediaType": "video",
+    "role": "video",
+    "path": "assets/video/editing/11-video-editing-2.mp4",
+    "width": 1920,
+    "height": 1080,
+    "rotation": 0,
+    "sampleAspectRatio": "1:1",
+    "aspectRatio": "16:9",
+    "formatCategory": "landscape-videos",
+    "thumbnail": "assets/posters/editing/11-video-editing-2.webp",
+    "poster": "assets/posters/editing/11-video-editing-2.webp",
+    "projectTitle": "India’s Pharmaceutical Market Edit",
+    "portfolioStatus": "visible"
+  },
+  {
+    "id": "video-12-video-editing-3",
+    "mediaType": "video",
+    "role": "video",
+    "path": "assets/video/editing/12-video-editing-3.mp4",
+    "width": 1920,
+    "height": 1080,
+    "rotation": 0,
+    "sampleAspectRatio": "1:1",
+    "aspectRatio": "16:9",
+    "formatCategory": "landscape-videos",
+    "thumbnail": "assets/posters/editing/12-video-editing-3.webp",
+    "poster": "assets/posters/editing/12-video-editing-3.webp",
+    "projectTitle": "Selection Hub — Hindi Grammar: Sentence Correction",
+    "portfolioStatus": "visible"
+  },
+  {
+    "id": "video-13-video-editing-v1",
+    "mediaType": "video",
+    "role": "video",
+    "path": "assets/video/editing/13-video-editing-v1.mp4",
+    "width": 1920,
+    "height": 1080,
+    "rotation": 0,
+    "sampleAspectRatio": "1:1",
+    "aspectRatio": "16:9",
+    "formatCategory": "landscape-videos",
+    "thumbnail": "assets/posters/editing/13-video-editing-v1.webp",
+    "poster": "assets/posters/editing/13-video-editing-v1.webp",
+    "projectTitle": "Drone Technology: Cinematic Edit",
+    "portfolioStatus": "visible"
+  },
+  {
+    "id": "video-14-video-editing-v2",
+    "mediaType": "video",
+    "role": "video",
+    "path": "assets/video/editing/14-video-editing-v2.mp4",
+    "width": 1920,
+    "height": 1080,
+    "rotation": 0,
+    "sampleAspectRatio": "1:1",
+    "aspectRatio": "16:9",
+    "formatCategory": "landscape-videos",
+    "thumbnail": "assets/posters/editing/14-video-editing-v2.webp",
+    "poster": "assets/posters/editing/14-video-editing-v2.webp",
+    "projectTitle": "OTT India — Concentration Lesson: Teaser Edit",
+    "portfolioStatus": "visible"
+  },
+  {
+    "id": "video-01-trailer-of-concentration",
+    "mediaType": "video",
+    "role": "video",
+    "path": "assets/video/featured/01-trailer-of-concentration.mp4",
+    "width": 1920,
+    "height": 1080,
+    "rotation": 0,
+    "sampleAspectRatio": "1:1",
+    "aspectRatio": "16:9",
+    "formatCategory": "landscape-videos",
+    "thumbnail": "assets/design/thumbnails/01-trailer-of-concentration-640.webp",
+    "poster": "assets/posters/featured/01-trailer-of-concentration.webp",
+    "projectTitle": "OTT India — The Lesson of Concentration",
+    "portfolioStatus": "visible"
+  },
+  {
+    "id": "video-02-21st-century-legends-10-unbreakable-rules",
+    "mediaType": "video",
+    "role": "video",
+    "path": "assets/video/featured/02-21st-century-legends-10-unbreakable-rules.mp4",
+    "width": 1920,
+    "height": 1080,
+    "rotation": 0,
+    "sampleAspectRatio": "1:1",
+    "aspectRatio": "16:9",
+    "formatCategory": "landscape-videos",
+    "thumbnail": "assets/design/thumbnails/02-21st-century-legends-10-unbreakable-rules-640.webp",
+    "poster": "assets/posters/featured/02-21st-century-legends-10-unbreakable-rules.webp",
+    "projectTitle": "OTT India — Be OTTian: 10 Rules",
+    "portfolioStatus": "visible"
+  },
+  {
+    "id": "video-03-1000-ways-to-improve-your-digestion",
+    "mediaType": "video",
+    "role": "video",
+    "path": "assets/video/featured/03-1000-ways-to-improve-your-digestion.mp4",
+    "width": 1920,
+    "height": 1080,
+    "rotation": 0,
+    "sampleAspectRatio": "1:1",
+    "aspectRatio": "16:9",
+    "formatCategory": "landscape-videos",
+    "thumbnail": "assets/design/thumbnails/03-1000-ways-to-improve-your-digestion-640.webp",
+    "poster": "assets/posters/featured/03-1000-ways-to-improve-your-digestion.webp",
+    "projectTitle": "OTT India — 1,000 Ways to Improve Your Digestion",
+    "portfolioStatus": "visible"
+  },
+  {
+    "id": "video-04-double-mental-power-in-50-seconds",
+    "mediaType": "video",
+    "role": "video",
+    "path": "assets/video/featured/04-double-mental-power-in-50-seconds.mp4",
+    "width": 1920,
+    "height": 1080,
+    "rotation": 0,
+    "sampleAspectRatio": "1:1",
+    "aspectRatio": "16:9",
+    "formatCategory": "landscape-videos",
+    "thumbnail": "assets/design/thumbnails/04-double-mental-power-in-50-seconds-640.webp",
+    "poster": "assets/posters/featured/04-double-mental-power-in-50-seconds.webp",
+    "projectTitle": "OTT India — Double Mental Power",
+    "portfolioStatus": "visible"
+  },
+  {
+    "id": "video-2-may-secret-smm-motion-graphic-posting-design-final",
+    "mediaType": "video",
+    "role": "video",
+    "path": "assets/video/motion/2-may-secret-smm-motion-graphic-posting-design-final.mp4",
+    "width": 1080,
+    "height": 1920,
+    "rotation": 0,
+    "sampleAspectRatio": "1:1",
+    "aspectRatio": "9:16",
+    "formatCategory": "reels-shorts",
+    "thumbnail": "assets/posters/motion/2-may-secret-smm-motion-graphic-posting-design-final.webp",
+    "poster": "assets/posters/motion/2-may-secret-smm-motion-graphic-posting-design-final.webp",
+    "projectTitle": "May Secret — Sunscreen Motion Ad",
+    "portfolioStatus": "visible"
+  },
+  {
+    "id": "video-draft-1-savage-perfume-composition",
+    "mediaType": "video",
+    "role": "video",
+    "path": "assets/video/motion/draft-1-savage-perfume-composition.mp4",
+    "width": 1080,
+    "height": 1920,
+    "rotation": 0,
+    "sampleAspectRatio": "1:1",
+    "aspectRatio": "9:16",
+    "formatCategory": "reels-shorts",
+    "thumbnail": "assets/posters/motion/draft-1-savage-perfume-composition.webp",
+    "poster": "assets/posters/motion/draft-1-savage-perfume-composition.webp",
+    "projectTitle": "Alternate Scents — Savage Elixir: Product Film Draft",
+    "portfolioStatus": "visible"
+  },
+  {
+    "id": "video-final-ice-runway-21s-1440p",
+    "mediaType": "video",
+    "role": "video",
+    "path": "assets/video/motion/final-ice-runway-21s-1440p.mp4",
+    "width": 1080,
+    "height": 1920,
+    "rotation": 0,
+    "sampleAspectRatio": "1:1",
+    "aspectRatio": "9:16",
+    "formatCategory": "reels-shorts",
+    "thumbnail": "assets/posters/motion/final-ice-runway-21s-1440p.webp",
+    "poster": "assets/posters/motion/final-ice-runway-21s-1440p.webp",
+    "projectTitle": "Alternate Scents — ICE: Fragrance Product Film",
+    "portfolioStatus": "visible"
+  },
+  {
+    "id": "video-final-rough-540",
+    "mediaType": "video",
+    "role": "video",
+    "path": "assets/video/motion/final-rough-540.mp4",
+    "width": 1080,
+    "height": 1920,
+    "rotation": 0,
+    "sampleAspectRatio": "1:1",
+    "aspectRatio": "9:16",
+    "formatCategory": "reels-shorts",
+    "thumbnail": "assets/posters/motion/final-rough-540.webp",
+    "poster": "assets/posters/motion/final-rough-540.webp",
+    "projectTitle": "Yuvmedia Studio — Fragrance Campaign: Rough Cut",
+    "portfolioStatus": "visible"
+  },
+  {
+    "id": "video-01-about-portfolio",
+    "mediaType": "video",
+    "role": "video",
+    "path": "assets/video/portfolio/01-about-portfolio.mp4",
+    "width": 1920,
+    "height": 1080,
+    "rotation": 0,
+    "sampleAspectRatio": "1:1",
+    "aspectRatio": "16:9",
+    "formatCategory": "landscape-videos",
+    "thumbnail": "assets/posters/portfolio/01-about-portfolio.webp",
+    "poster": "assets/posters/portfolio/01-about-portfolio.webp",
+    "projectTitle": "Sachin Banjara — Portfolio Introduction",
+    "portfolioStatus": "visible"
+  },
+  {
+    "id": "video-19-connect-with-me",
+    "mediaType": "video",
+    "role": "video",
+    "path": "assets/video/portfolio/19-connect-with-me.mp4",
+    "width": 1080,
+    "height": 1920,
+    "rotation": 0,
+    "sampleAspectRatio": "1:1",
+    "aspectRatio": "9:16",
+    "formatCategory": "reels-shorts",
+    "thumbnail": "assets/posters/portfolio/19-connect-with-me.webp",
+    "poster": "assets/posters/portfolio/19-connect-with-me.webp",
+    "projectTitle": "Sachin Banjara — Connect With Me",
+    "portfolioStatus": "visible"
+  },
+  {
+    "id": "video-06-sample-work-1",
+    "mediaType": "video",
+    "role": "video",
+    "path": "assets/video/samples/06-sample-work-1.mp4",
+    "width": 1080,
+    "height": 1920,
+    "rotation": 0,
+    "sampleAspectRatio": "1:1",
+    "aspectRatio": "9:16",
+    "formatCategory": "reels-shorts",
+    "thumbnail": "assets/posters/samples/06-sample-work-1.webp",
+    "poster": "assets/posters/samples/06-sample-work-1.webp",
+    "projectTitle": "Census 2026: Current Affairs Reel",
+    "portfolioStatus": "visible"
+  },
+  {
+    "id": "video-07-sample-work-2",
+    "mediaType": "video",
+    "role": "video",
+    "path": "assets/video/samples/07-sample-work-2.mp4",
+    "width": 1080,
+    "height": 1920,
+    "rotation": 0,
+    "sampleAspectRatio": "1:1",
+    "aspectRatio": "9:16",
+    "formatCategory": "reels-shorts",
+    "thumbnail": "assets/posters/samples/07-sample-work-2.webp",
+    "poster": "assets/posters/samples/07-sample-work-2.webp",
+    "projectTitle": "Weight Loss & Nutrition Reel",
+    "portfolioStatus": "visible"
+  },
+  {
+    "id": "video-08-sample-work-3",
+    "mediaType": "video",
+    "role": "video",
+    "path": "assets/video/samples/08-sample-work-3.mp4",
+    "width": 1080,
+    "height": 1920,
+    "rotation": 0,
+    "sampleAspectRatio": "1:1",
+    "aspectRatio": "9:16",
+    "formatCategory": "reels-shorts",
+    "thumbnail": "assets/posters/samples/08-sample-work-3.webp",
+    "poster": "assets/posters/samples/08-sample-work-3.webp",
+    "projectTitle": "Phone Settings Walkthrough",
+    "portfolioStatus": "visible"
+  },
+  {
+    "id": "video-09-sample-work-4",
+    "mediaType": "video",
+    "role": "video",
+    "path": "assets/video/samples/09-sample-work-4.mp4",
+    "width": 1080,
+    "height": 1920,
+    "rotation": 0,
+    "sampleAspectRatio": "1:1",
+    "aspectRatio": "9:16",
+    "formatCategory": "reels-shorts",
+    "thumbnail": "assets/posters/samples/09-sample-work-4.webp",
+    "poster": "assets/posters/samples/09-sample-work-4.webp",
+    "projectTitle": "NEET Preparation & Study Pressure",
+    "portfolioStatus": "visible"
+  },
+  {
+    "id": "video-02-shorts-editing-1",
+    "mediaType": "video",
+    "role": "video",
+    "path": "assets/video/shorts/02-shorts-editing-1.mp4",
+    "width": 1080,
+    "height": 1920,
+    "rotation": 0,
+    "sampleAspectRatio": "1:1",
+    "aspectRatio": "9:16",
+    "formatCategory": "reels-shorts",
+    "thumbnail": "assets/posters/shorts/02-shorts-editing-1.webp",
+    "poster": "assets/posters/shorts/02-shorts-editing-1.webp",
+    "projectTitle": "Fast-Cut Product & Lifestyle Reel",
+    "portfolioStatus": "visible"
+  },
+  {
+    "id": "video-03-shorts-editing-2",
+    "mediaType": "video",
+    "role": "video",
+    "path": "assets/video/shorts/03-shorts-editing-2.mp4",
+    "width": 1080,
+    "height": 1920,
+    "rotation": 0,
+    "sampleAspectRatio": "1:1",
+    "aspectRatio": "9:16",
+    "formatCategory": "reels-shorts",
+    "thumbnail": "assets/posters/shorts/03-shorts-editing-2.webp",
+    "poster": "assets/posters/shorts/03-shorts-editing-2.webp",
+    "projectTitle": "Women’s Political Representation",
+    "portfolioStatus": "visible"
+  },
+  {
+    "id": "video-04-shorts-editing-3",
+    "mediaType": "video",
+    "role": "video",
+    "path": "assets/video/shorts/04-shorts-editing-3.mp4",
+    "width": 1080,
+    "height": 1920,
+    "rotation": 0,
+    "sampleAspectRatio": "1:1",
+    "aspectRatio": "9:16",
+    "formatCategory": "reels-shorts",
+    "thumbnail": "assets/posters/shorts/04-shorts-editing-3.webp",
+    "poster": "assets/posters/shorts/04-shorts-editing-3.webp",
+    "projectTitle": "Antibiotic Resistance Explainer",
+    "portfolioStatus": "visible"
+  },
+  {
+    "id": "video-05-shorts-editing-4",
+    "mediaType": "video",
+    "role": "video",
+    "path": "assets/video/shorts/05-shorts-editing-4.mp4",
+    "width": 1080,
+    "height": 1920,
+    "rotation": 0,
+    "sampleAspectRatio": "1:1",
+    "aspectRatio": "9:16",
+    "formatCategory": "reels-shorts",
+    "thumbnail": "assets/posters/shorts/05-shorts-editing-4.webp",
+    "poster": "assets/posters/shorts/05-shorts-editing-4.webp",
+    "projectTitle": "Worst Types of Alcohol",
+    "portfolioStatus": "visible"
+  },
+  {
+    "id": "video-15-video-trailer-1",
+    "mediaType": "video",
+    "role": "video",
+    "path": "assets/video/trailers/15-video-trailer-1.mp4",
+    "width": 1920,
+    "height": 1080,
+    "rotation": 0,
+    "sampleAspectRatio": "1:1",
+    "aspectRatio": "16:9",
+    "formatCategory": "landscape-videos",
+    "thumbnail": "assets/posters/trailers/15-video-trailer-1.webp",
+    "poster": "assets/posters/trailers/15-video-trailer-1.webp",
+    "projectTitle": "Student Life & Exam Pressure: Trailer",
+    "portfolioStatus": "visible"
+  },
+  {
+    "id": "video-16-video-trailer-2",
+    "mediaType": "video",
+    "role": "video",
+    "path": "assets/video/trailers/16-video-trailer-2.mp4",
+    "width": 1920,
+    "height": 1080,
+    "rotation": 0,
+    "sampleAspectRatio": "1:1",
+    "aspectRatio": "16:9",
+    "formatCategory": "landscape-videos",
+    "thumbnail": "assets/posters/trailers/16-video-trailer-2.webp",
+    "poster": "assets/posters/trailers/16-video-trailer-2.webp",
+    "projectTitle": "NEET Kaka JEE — Chemistry Lesson Trailer",
+    "portfolioStatus": "visible"
+  },
+  {
+    "id": "portrixe-enhanced-screenshots-after-1440",
+    "mediaType": "image",
+    "role": "independent project screenshot",
+    "path": "portrixe-enhanced/screenshots/after-1440.png",
+    "width": 1440,
+    "height": 900,
+    "aspectRatio": "8:5",
+    "formatCategory": null,
+    "thumbnail": null,
+    "poster": null,
+    "projectTitle": null
+  },
+  {
+    "id": "portrixe-enhanced-screenshots-after-390",
+    "mediaType": "image",
+    "role": "independent project screenshot",
+    "path": "portrixe-enhanced/screenshots/after-390.png",
+    "width": 390,
+    "height": 900,
+    "aspectRatio": "13:30",
+    "formatCategory": null,
+    "thumbnail": null,
+    "poster": null,
+    "projectTitle": null
+  },
+  {
+    "id": "portrixe-enhanced-screenshots-before-1440",
+    "mediaType": "image",
+    "role": "independent project screenshot",
+    "path": "portrixe-enhanced/screenshots/before-1440.png",
+    "width": 1440,
+    "height": 900,
+    "aspectRatio": "8:5",
+    "formatCategory": null,
+    "thumbnail": null,
+    "poster": null,
+    "projectTitle": null
+  },
+  {
+    "id": "portrixe-enhanced-screenshots-before-390",
+    "mediaType": "image",
+    "role": "independent project screenshot",
+    "path": "portrixe-enhanced/screenshots/before-390.png",
+    "width": 390,
+    "height": 900,
+    "aspectRatio": "13:30",
+    "formatCategory": null,
+    "thumbnail": null,
+    "poster": null,
+    "projectTitle": null
+  }
+]

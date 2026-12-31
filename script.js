@@ -217,111 +217,301 @@ function initHeroSlideshow() {
   }, { passive: true });
 }
 
-function initProjectPreview() {
-  const preview = document.querySelector(".project-preview");
-  if (typeof preview?.showModal !== "function") return;
-  const image = preview.querySelector("img");
-  const video = preview.querySelector("video");
-  const loading = preview.querySelector(".preview-status");
-  const failure = preview.querySelector("[data-preview-error]");
-  const close = preview.querySelector(".preview-close");
-  let closing = false;
-  let opener;
-  let artworkRequest = 0;
-
-  async function revealArtwork(link) {
-    const request = ++artworkRequest;
-    const thumbnail = link.querySelector("img");
-    const width = thumbnail.naturalWidth || thumbnail.width;
-    const height = thumbnail.naturalHeight || thumbnail.height;
-    preview.style.setProperty("--preview-ratio", width / height);
-    preview.classList.add("is-awaiting-artwork");
-    loading.hidden = false;
-    image.alt = thumbnail.alt;
-    image.src = link.href;
-    try {
-      await image.decode();
-    } catch {
-      if (request !== artworkRequest || !preview.open || closing) return;
-      loading.hidden = true;
-      failure.hidden = false;
-      return;
-    }
-
-    if (request !== artworkRequest || !preview.open || closing) return;
-    preview.style.setProperty("--preview-ratio", image.naturalWidth / image.naturalHeight);
-    preview.classList.remove("is-awaiting-artwork");
-    loading.hidden = true;
-    image.hidden = false;
+function initDragGalleries() {
+  const galleries = [...document.querySelectorAll("[data-drag-gallery]")];
+  for (const template of document.querySelectorAll("template")) {
+    galleries.push(...template.content.querySelectorAll("[data-drag-gallery]"));
   }
 
-  async function closePreview() {
-    if (closing || !preview.open) return;
-    closing = true;
-    video.pause();
-    preview.classList.add("is-closing");
-    if (!motion.matches) {
-      const animations = preview.getAnimations().filter(animation => animation.playState === "running");
-      await Promise.allSettled(animations.map(animation => animation.finished));
-    }
-    preview.close();
-    preview.classList.remove("is-closing");
-  }
+  for (const gallery of galleries) {
+    const cards = [...gallery.children];
+    if (cards.length < 2) continue;
 
-  document.querySelectorAll("a[data-preview]").forEach(link => {
-    link.setAttribute("aria-haspopup", "dialog");
-    link.addEventListener("click", event => {
-      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      if (preview.open || closing) return;
-      event.preventDefault();
-      opener = link;
-      const caption = link.nextElementSibling;
-      preview.setAttribute("aria-label", [...caption.children].map(part => part.textContent.trim()).join(" \u2014 "));
-      const playingVideo = link.dataset.preview === "video";
-      preview.classList.toggle("is-image-preview", !playingVideo);
-      video.hidden = !playingVideo;
-      if (playingVideo) {
-        video.poster = link.dataset.poster || link.querySelector("img").src;
-        video.src = link.href;
-      } else {
-        revealArtwork(link);
+    const links = cards.map(card => card.querySelector("a"));
+    const count = cards.length;
+    const wrap = value => ((value % count) + count) % count;
+    const relative = value => wrap(value + count / 2) - count / 2;
+    let position = 0;
+    let width = 0;
+    let step = 1;
+    let frame = 0;
+    let inView = false;
+    let destination;
+    let gesture;
+    let suppressClick = false;
+    let active = -1;
+
+    gallery.classList.add("is-curved");
+
+    function render() {
+      const center = wrap(Math.round(position));
+      // At the modular seam, the card has already cleared the viewport on either side.
+      const reach = (gallery.clientWidth + width) / (2 * step);
+      cards.forEach((card, index) => {
+        const offset = relative(index - position);
+        const distance = Math.abs(offset);
+        const visible = distance < reach;
+        card.style.visibility = visible ? "visible" : "hidden";
+        card.style.setProperty("--card-blur", `${Math.min(distance * 2.6, 3.5)}px`);
+        card.style.setProperty("--card-x", `${offset * step}px`);
+        card.style.setProperty("--card-y", `${Math.min(distance ** 1.65, 3) * Math.min(width * .075, 56)}px`);
+        if (visible) card.style.zIndex = String(100 - Math.round(distance * 10));
+      });
+      if (center !== active) {
+        active = center;
+        links.forEach((link, index) => { if (link) link.tabIndex = index === active ? 0 : -1; });
       }
-      preview.showModal();
-      close.focus();
+    }
+
+    function measure() {
+      width = cards[0].getBoundingClientRect().width;
+      if (!width) return;
+      step = width + parseFloat(getComputedStyle(gallery).columnGap);
+      render();
+    }
+
+    function stop() {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      destination = undefined;
+    }
+
+    function settle(target, velocity = 0) {
+      stop();
+      const start = position;
+      const distance = target - start;
+      if (motion.matches || !inView || Math.abs(distance) < .002) {
+        position = wrap(target);
+        render();
+        return;
+      }
+
+      destination = target;
+      const duration = Math.min(850, 340 + Math.abs(distance) * 115);
+      const slope = Math.min(2.8, Math.max(0, velocity * duration / distance));
+      const started = performance.now();
+
+      function advance(now) {
+        if (!gallery.isConnected || !inView) {
+          position = wrap(target);
+          stop();
+          return;
+        }
+        const t = motion.matches ? 1 : Math.min(1, (now - started) / duration);
+        // A cubic with measured release speed and zero velocity at the final position.
+        const progress = t * (slope + t * (3 - 2 * slope + t * (slope - 2)));
+        position = t === 1 ? wrap(target) : start + distance * progress;
+        render();
+        if (t < 1) frame = requestAnimationFrame(advance);
+        else stop();
+      }
+
+      frame = requestAnimationFrame(advance);
+    }
+
+    gallery.addEventListener("gallery-center", event => {
+      const index = cards.indexOf(event.detail);
+      if (index < 0) return;
+      stop();
+      position = index;
+      measure();
     });
+
+    gallery.addEventListener("pointerdown", event => {
+      if (!event.isPrimary || event.button !== 0 || gesture || event.target.closest("video")) return;
+      stop();
+      suppressClick = false;
+      gesture = {
+        id: event.pointerId, x: event.clientX, y: event.clientY, start: position,
+        dragging: false, samples: [{ x: event.clientX, time: event.timeStamp }]
+      };
+    });
+
+    gallery.addEventListener("pointermove", event => {
+      if (gesture?.id !== event.pointerId) return;
+      const dx = gesture.x - event.clientX;
+      const dy = gesture.y - event.clientY;
+      if (!gesture.dragging) {
+        if (Math.abs(dy) >= 8 && Math.abs(dy) > Math.abs(dx)) { gesture = undefined; return; }
+        if (Math.abs(dx) < 8) return;
+        gesture.dragging = true;
+        gallery.setPointerCapture(event.pointerId);
+        gallery.classList.add("is-dragging");
+        gallery.dispatchEvent(new Event("gallery-moving", { bubbles: true }));
+      }
+      if (event.cancelable) event.preventDefault();
+      position = gesture.start + dx / step;
+      gesture.samples.push({ x: event.clientX, time: event.timeStamp });
+      gesture.samples = gesture.samples.filter(sample => event.timeStamp - sample.time <= 100);
+      if (!frame && inView) {
+        frame = requestAnimationFrame(() => {
+          frame = 0;
+          render();
+        });
+      }
+    });
+
+    function finish(event) {
+      if (gesture?.id !== event.pointerId) return;
+      let velocity = 0;
+      if (gesture.dragging) {
+        suppressClick = true;
+        gallery.classList.remove("is-dragging");
+        const first = gesture.samples[0];
+        const last = gesture.samples.at(-1);
+        if (event.type === "pointerup" && event.timeStamp - last.time < 90) {
+          velocity = (first.x - event.clientX) / (step * Math.max(16, event.timeStamp - first.time));
+        }
+      }
+      gesture = undefined;
+      const projected = motion.matches ? 0 : Math.max(-2.5, Math.min(2.5, velocity * 220));
+      settle(Math.round(position + projected), velocity);
+    }
+
+    gallery.addEventListener("pointerup", finish);
+    gallery.addEventListener("pointercancel", finish);
+    gallery.addEventListener("lostpointercapture", event => {
+      if (event.target === gallery) finish(event);
+    });
+    gallery.addEventListener("pointerleave", event => {
+      if (gesture && !gesture.dragging) finish(event);
+    });
+    gallery.addEventListener("dragstart", event => event.preventDefault());
+    gallery.addEventListener("click", event => {
+      if (!suppressClick || event.detail === 0) return;
+      suppressClick = false;
+      event.preventDefault();
+      event.stopPropagation();
+    }, { capture: true });
+
+    gallery.addEventListener("keydown", event => {
+      if (event.target.closest("video") || (event.key !== "ArrowLeft" && event.key !== "ArrowRight")) return;
+      gallery.dispatchEvent(new Event("gallery-moving", { bubbles: true }));
+      event.preventDefault();
+      if (event.target !== gallery) gallery.focus({ preventScroll: true });
+      settle(Math.round(position) + (event.key === "ArrowRight" ? 1 : -1));
+    });
+
+    gallery.addEventListener("gallery-layout", measure);
+    new ResizeObserver(measure).observe(gallery);
+    const visibility = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      if (inView) {
+        measure();
+      } else {
+        if (destination !== undefined) position = wrap(destination);
+        stop();
+      }
+    });
+    visibility.observe(gallery);
+    measure();
+  }
+}
+
+function initFormatGallery() {
+  const gallery = document.querySelector("[data-format-gallery]");
+  if (!gallery) return;
+
+  const nav = gallery.querySelector(".format-nav");
+  const outlet = gallery.querySelector("[data-format-outlet]");
+  const links = [...nav.querySelectorAll("a")];
+  const panels = new Map();
+  const projects = new Map();
+  const sources = [outlet, ...[...gallery.querySelectorAll("template")].map(template => template.content)];
+
+  for (const source of sources) {
+    const panel = source.querySelector(".format-panel");
+    panels.set(panel.dataset.format, panel);
+    for (const project of panel.querySelectorAll("figure[id]")) {
+      projects.set(project.id, panel.dataset.format);
+    }
+  }
+
+  const aliases = new Map((gallery.dataset.formatAliases || "").split(" ").filter(Boolean).map(pair => pair.split(":")));
+  const defaultFormat = outlet.firstElementChild.dataset.format;
+
+  function showFormat() {
+    const hash = location.hash.slice(1);
+    const format = panels.has(hash) ? hash : projects.get(hash) || aliases.get(hash) || defaultFormat;
+    const panel = panels.get(format);
+    if (outlet.firstElementChild !== panel) {
+      outlet.dispatchEvent(new Event("gallery-moving", { bubbles: true }));
+      outlet.replaceChildren(panel);
+      panel.querySelector("[data-drag-gallery]")?.dispatchEvent(new Event("gallery-layout"));
+    }
+
+    for (const link of links) {
+      if (link.hash === "#" + format) link.setAttribute("aria-current", "true");
+      else link.removeAttribute("aria-current");
+    }
+
+    if (projects.has(hash) || aliases.has(hash)) {
+      const destination = document.getElementById(hash) || nav;
+      destination.closest("[data-drag-gallery]")?.dispatchEvent(new CustomEvent("gallery-center", { detail: destination }));
+      requestAnimationFrame(() => destination.scrollIntoView({ behavior: "instant", block: "start" }));
+    }
+  }
+
+  showFormat();
+  nav.hidden = false;
+  window.addEventListener("hashchange", showFormat);
+}
+
+function initInlineVideo() {
+  if (!document.querySelector(".video-frame")) return;
+  const player = document.createElement("video");
+  player.className = "inline-player";
+  player.controls = true;
+  player.playsInline = true;
+  player.preload = "none";
+  let playingFrame;
+  let trigger;
+
+  function stop() {
+    if (!playingFrame) return;
+    player.pause();
+    player.removeAttribute("src");
+    player.removeAttribute("poster");
+    player.load();
+    player.remove();
+    playingFrame.classList.remove("is-playing");
+    trigger.removeAttribute("aria-hidden");
+    playingFrame = trigger = undefined;
+  }
+
+  const visibility = new IntersectionObserver(entries => {
+    if (entries.some(entry => entry.target === playingFrame && !entry.isIntersecting)) stop();
   });
 
-  close.addEventListener("click", closePreview);
-  preview.addEventListener("cancel", event => {
+  document.addEventListener("click", event => {
+    const link = event.target.closest(".video-frame > a[data-preview='video']");
+    if (!link || event.defaultPrevented || event.button !== 0 ||
+        event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    closePreview();
+    stop();
+    trigger = link;
+    playingFrame = link.parentElement;
+    const card = link.closest("figure");
+    card.closest("[data-drag-gallery]")?.dispatchEvent(new CustomEvent("gallery-center", { detail: card }));
+    player.setAttribute("aria-label", link.getAttribute("aria-label").replace("Play video: ", ""));
+    player.poster = link.dataset.poster || link.querySelector("img").src;
+    player.src = link.href;
+    playingFrame.append(player);
+    playingFrame.classList.add("is-playing");
+    link.setAttribute("aria-hidden", "true");
+    visibility.disconnect();
+    visibility.observe(playingFrame);
+    if (event.detail === 0) player.focus({ preventScroll: true });
+    player.play().catch(() => {});
   });
-  preview.addEventListener("click", event => {
-    if (event.target !== preview) return;
-    const bounds = preview.getBoundingClientRect();
-    if (event.clientX < bounds.left || event.clientX > bounds.right ||
-        event.clientY < bounds.top || event.clientY > bounds.bottom) closePreview();
-  });
-  preview.addEventListener("close", () => {
-    artworkRequest++;
-    image.hidden = true;
-    image.removeAttribute("src");
-    preview.classList.remove("is-awaiting-artwork");
-    loading.hidden = true;
-    failure.hidden = true;
-    video.pause();
-    if (video.hasAttribute("src")) {
-      video.removeAttribute("src");
-      video.removeAttribute("poster");
-      video.load();
-    }
-    closing = false;
-    opener?.focus({ preventScroll: true });
+
+  document.addEventListener("gallery-moving", event => {
+    if (playingFrame && event.target.contains(playingFrame)) stop();
   });
   document.addEventListener("visibilitychange", () => {
-    if (document.hidden) video.pause();
+    if (document.hidden) stop();
   });
-  window.addEventListener("pagehide", () => video.pause());
+  window.addEventListener("pagehide", stop);
 }
 
 function initPageEntrance() {
@@ -342,7 +532,7 @@ function initEditorialReveals() {
   const effects = [
     [".about-heading", "detail", 0],
     [".portfolio-entry", "detail", 55],
-    [".media-card", "detail", 35],
+    [".media-card:not(.is-curved > .media-card)", "detail", 35],
     [".award-row", "detail", 48],
     [".footer-logo", "detail", 0],
     [".footer-row", "detail", 0],
@@ -481,8 +671,272 @@ updateMotionPreference();
 motion.addEventListener("change", updateMotionPreference);
 initNavigation();
 initHeroSlideshow();
-initProjectPreview();
+initDragGalleries();
+initFormatGallery();
+initInlineVideo();
 initPageEntrance();
 initEditorialReveals();
 initCounters();
 initExpertiseStack();
+
+function initCinematicHero() {
+  const hero = document.querySelector(".cinematic-hero");
+  if (!hero) return;
+
+  const stage = hero.querySelector(".cinematic-stage");
+  const canvas = hero.querySelector(".cinematic-particles");
+  const heading = hero.querySelector("h1");
+  const words = [...heading.querySelectorAll("span")];
+  const context = canvas.getContext("2d");
+  const sample = document.createElement("canvas");
+  const sampler = sample.getContext("2d", { willReadFrequently: true });
+  if (!context || !sampler) return;
+
+  const finePointer = matchMedia("(hover: hover) and (pointer: fine)");
+  const config = {
+    desktop: 15500, tablet: 7200, mobile: 3200,
+    duration: 1750, radius: 178, displacement: 110,
+    spring: 28, damping: 8, depth: 6, pixelRatio: 1.5
+  };
+  const stride = 9;
+  const pointer = { x: 0, y: 0, active: false };
+  let particles = new Float32Array(0);
+  let width = 0;
+  let height = 0;
+  let mobile = false;
+  let quality = 1;
+  let slowFrames = 0;
+  let visible = true;
+  let suspended = false;
+  let ready = false;
+  let frame = 0;
+  let resizeTimer = 0;
+  let previous = 0;
+  let elapsed = config.duration;
+  let entrancePending = scrollY < 40;
+  let tiltX = 0;
+  let tiltY = 0;
+
+  try {
+    entrancePending &&= !sessionStorage.getItem("portfolio-cinematic-entrance");
+  } catch {
+    // Storage may be unavailable for local files or restricted browsing.
+  }
+
+  function rebuild() {
+    if (motion.matches || !ready || suspended) return;
+    width = stage.clientWidth;
+    height = stage.clientHeight;
+    if (!width || !height) return;
+    mobile = width <= 660;
+    const limit = (mobile ? config.mobile : width < 1100 ? config.tablet : config.desktop) * quality;
+    const ratio = Math.min(devicePixelRatio || 1, mobile || quality < 1 ? 1 : config.pixelRatio);
+    canvas.width = Math.round(width * ratio);
+    canvas.height = Math.round(height * ratio);
+    context.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+    // Allow glyphs such as j to extend below the tight heading line box.
+    const box = heading.getBoundingClientRect();
+    const stageBox = stage.getBoundingClientRect();
+    const style = getComputedStyle(heading);
+    const padding = Math.ceil(parseFloat(style.fontSize) * .3);
+    sample.width = Math.ceil(box.width) + padding * 2;
+    sample.height = Math.ceil(box.height) + padding * 2;
+    sampler.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+    sampler.letterSpacing = style.letterSpacing;
+    const metrics = sampler.measureText("Sachin Banjara");
+    for (const word of words) {
+      const bounds = word.getBoundingClientRect();
+      const baseline = (bounds.height - metrics.fontBoundingBoxAscent - metrics.fontBoundingBoxDescent) / 2
+        + metrics.fontBoundingBoxAscent;
+      sampler.fillText(word.textContent, bounds.left - box.left + padding, bounds.top - box.top + baseline + padding);
+    }
+
+    const { data } = sampler.getImageData(0, 0, sample.width, sample.height);
+    let ink = 0;
+    for (let i = 3; i < data.length; i += 4) ink += Number(data[i] > 140);
+    const spacing = Math.max(1.15, Math.sqrt(ink / limit));
+    const points = [];
+    for (let y = 0; y < sample.height; y += spacing) {
+      for (let x = 0; x < sample.width; x += spacing) {
+        if (data[(Math.floor(y) * sample.width + Math.floor(x)) * 4 + 3] < 140) continue;
+        const tx = x + box.left - stageBox.left - padding + Math.random() * .8;
+        const ty = y + box.top - stageBox.top - padding + Math.random() * .8;
+        const depth = Math.random() * 2 - 1;
+        const fromX = tx + (tx - width / 2) * .22 + (Math.random() - .5) * Math.min(230, width * .55);
+        const fromY = ty + (Math.random() - .5) * Math.min(260, height * .6);
+        points.push(tx, ty, tx, ty, 0, 0, depth, fromX, fromY);
+      }
+    }
+    particles = new Float32Array(points);
+    if (!particles.length) {
+      hero.classList.remove("is-rendering", "is-assembling");
+      return;
+    }
+    if (entrancePending) {
+      elapsed = 0;
+      entrancePending = false;
+      hero.classList.add("is-assembling");
+      try {
+        sessionStorage.setItem("portfolio-cinematic-entrance", "1");
+      } catch {
+        // The entrance still works without session storage.
+      }
+    }
+    context.fillStyle = style.color;
+    hero.classList.add("is-rendering");
+    schedule();
+  }
+
+  function render(now) {
+    frame = 0;
+    if (!canRender()) return;
+
+    const interval = mobile || quality < 1 ? 30 : 14;
+    const frameTime = previous ? now - previous : 16;
+    if (previous && frameTime < interval) {
+      schedule();
+      return;
+    }
+    previous = now;
+    const dt = Math.min(frameTime / 1000, .035);
+    elapsed += frameTime;
+    const assembly = Math.min(1, elapsed / config.duration);
+    const spread = (1 - assembly) ** 3;
+    if (assembly === 1) hero.classList.remove("is-assembling");
+
+    const active = finePointer.matches && pointer.active && assembly > .72;
+    const follow = 1 - Math.exp(-dt * 4);
+    tiltX += ((active ? pointer.x / width * 2 - 1 : 0) - tiltX) * follow;
+    tiltY += ((active ? pointer.y / height * 2 - 1 : 0) - tiltY) * follow;
+    const drag = Math.exp(-config.damping * dt);
+    const size = (mobile ? 1.25 : 1.55) / Math.sqrt(quality);
+    const tick = now / 1000;
+    const radiusSquared = config.radius ** 2;
+    context.clearRect(0, 0, width, height);
+    context.globalAlpha = .42 + assembly * .54;
+    const idle = Math.sin(tick * 1.35) * .38;
+    for (let i = 0; i < particles.length; i += stride) {
+      const tx = particles[i];
+      const ty = particles[i + 1];
+      const depth = particles[i + 6];
+      let targetX = tx;
+      let targetY = ty;
+      if (active) {
+        const dx = tx - pointer.x;
+        const dy = ty - pointer.y;
+        const distanceSquared = dx * dx + dy * dy;
+        if (distanceSquared < radiusSquared && distanceSquared > 0) {
+          const distance = Math.sqrt(distanceSquared);
+          const force = config.displacement * (1 - distance / config.radius) ** 2 / distance;
+          targetX += dx * force;
+          targetY += dy * force;
+        }
+      }
+      const vx = (particles[i + 4] + (targetX - particles[i + 2]) * config.spring * dt) * drag;
+      const vy = (particles[i + 5] + (targetY - particles[i + 3]) * config.spring * dt) * drag;
+      const x = particles[i + 2] += vx * dt;
+      const y = particles[i + 3] += vy * dt;
+      particles[i + 4] = vx;
+      particles[i + 5] = vy;
+      const dot = size + depth * .36;
+      const perspective = tiltX * (tx / width - .5) + tiltY * (ty / height - .5);
+      context.fillRect(
+        x + (particles[i + 7] - tx) * spread + depth * (tiltX * config.depth + idle) + perspective * (tx / width - .5) * 10,
+        y + (particles[i + 8] - ty) * spread + depth * (tiltY * config.depth - idle) + perspective * (ty / height - .5) * 10,
+        dot, dot
+      );
+    }
+    if (quality === 1) {
+      slowFrames = frameTime > (mobile ? 51 : 25) ? slowFrames + 1 : Math.max(0, slowFrames - 1);
+      if (slowFrames >= 24 && assembly === 1) {
+        quality = .65;
+        rebuild();
+      }
+    }
+    schedule();
+  }
+
+  function canRender() {
+    return visible && !document.hidden && !motion.matches && !suspended && particles.length > 0;
+  }
+
+  function schedule() {
+    if (!frame && canRender()) frame = requestAnimationFrame(render);
+  }
+
+  function pause() {
+    cancelAnimationFrame(frame);
+    frame = previous = 0;
+    pointer.active = false;
+  }
+
+  function updateScroll() {
+    if (motion.matches) return;
+    const progress = Math.min(1, Math.max(0, -hero.getBoundingClientRect().top / hero.offsetHeight));
+    hero.style.setProperty("--hero-progress", progress.toFixed(3));
+  }
+
+  observeViewport(hero, (inView) => {
+    visible = inView;
+    if (visible) schedule();
+    else pause();
+  });
+  heading.addEventListener("pointermove", (event) => {
+    if (!finePointer.matches || event.pointerType !== "mouse" || motion.matches) return;
+    const box = stage.getBoundingClientRect();
+    pointer.x = event.clientX - box.left;
+    pointer.y = event.clientY - box.top;
+    pointer.active = true;
+  }, { passive: true });
+  heading.addEventListener("pointerleave", () => { pointer.active = false; });
+  const observer = new ResizeObserver(() => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(rebuild, 130);
+  });
+  observer.observe(stage);
+  observer.observe(heading);
+  window.addEventListener("scroll", updateScroll, { passive: true });
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) pause();
+    else schedule();
+  });
+  motion.addEventListener("change", () => {
+    if (motion.matches) {
+      pause();
+      hero.classList.remove("is-rendering", "is-assembling");
+    } else {
+      entrancePending = false;
+      updateScroll();
+      rebuild();
+    }
+  });
+  canvas.addEventListener("contextlost", () => {
+    pause();
+    particles = new Float32Array(0);
+    hero.classList.remove("is-rendering", "is-assembling");
+  });
+  canvas.addEventListener("contextrestored", rebuild);
+  window.addEventListener("pagehide", () => {
+    suspended = true;
+    observer.disconnect();
+    clearTimeout(resizeTimer);
+    pause();
+  });
+  window.addEventListener("pageshow", ({ persisted }) => {
+    if (!persisted) return;
+    suspended = false;
+    observer.observe(stage);
+    observer.observe(heading);
+    updateScroll();
+    rebuild();
+  });
+
+  document.fonts.ready.then(() => {
+    ready = true;
+    updateScroll();
+    rebuild();
+  });
+}
+
+initCinematicHero();
