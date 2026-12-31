@@ -237,15 +237,38 @@ function initProjectPreview() {
   if (typeof preview?.showModal !== "function") return;
   const image = preview.querySelector("img");
   const video = preview.querySelector("video");
-  const title = preview.querySelector("h2");
-  const copy = preview.querySelector(".preview-copy");
+  const loading = preview.querySelector(".preview-status");
+  const failure = preview.querySelector("[data-preview-error]");
   const close = preview.querySelector(".preview-close");
   let closing = false;
   let opener;
+  let artworkRequest = 0;
 
-  image.addEventListener("load", () => {
+  async function revealArtwork(link) {
+    const request = ++artworkRequest;
+    const thumbnail = link.querySelector("img");
+    const width = thumbnail.naturalWidth || thumbnail.width;
+    const height = thumbnail.naturalHeight || thumbnail.height;
+    preview.style.setProperty("--preview-ratio", width / height);
+    preview.classList.add("is-awaiting-artwork");
+    loading.hidden = false;
+    image.alt = thumbnail.alt;
+    image.src = link.href;
+    try {
+      await image.decode();
+    } catch {
+      if (request !== artworkRequest || !preview.open || closing) return;
+      loading.hidden = true;
+      failure.hidden = false;
+      return;
+    }
+
+    if (request !== artworkRequest || !preview.open || closing) return;
     preview.style.setProperty("--preview-ratio", image.naturalWidth / image.naturalHeight);
-  });
+    preview.classList.remove("is-awaiting-artwork");
+    loading.hidden = true;
+    image.hidden = false;
+  }
 
   async function closePreview() {
     if (closing || !preview.open) return;
@@ -268,22 +291,15 @@ function initProjectPreview() {
       event.preventDefault();
       opener = link;
       const caption = link.nextElementSibling;
-      title.textContent = [...caption.children].map(part => part.textContent.trim()).join(" \u2014 ");
+      preview.setAttribute("aria-label", [...caption.children].map(part => part.textContent.trim()).join(" \u2014 "));
       const playingVideo = link.dataset.preview === "video";
       preview.classList.toggle("is-image-preview", !playingVideo);
-      copy.hidden = !playingVideo;
-      image.hidden = playingVideo;
       video.hidden = !playingVideo;
       if (playingVideo) {
         video.poster = link.dataset.poster || link.querySelector("img").src;
         video.src = link.href;
       } else {
-        const thumbnail = link.querySelector("img");
-        const width = thumbnail.naturalWidth || thumbnail.width;
-        const height = thumbnail.naturalHeight || thumbnail.height;
-        preview.style.setProperty("--preview-ratio", width / height);
-        image.src = link.href;
-        image.alt = thumbnail.alt;
+        revealArtwork(link);
       }
       preview.showModal();
       close.focus();
@@ -302,7 +318,12 @@ function initProjectPreview() {
         event.clientY < bounds.top || event.clientY > bounds.bottom) closePreview();
   });
   preview.addEventListener("close", () => {
+    artworkRequest++;
+    image.hidden = true;
     image.removeAttribute("src");
+    preview.classList.remove("is-awaiting-artwork");
+    loading.hidden = true;
+    failure.hidden = true;
     video.pause();
     if (video.hasAttribute("src")) {
       video.removeAttribute("src");
