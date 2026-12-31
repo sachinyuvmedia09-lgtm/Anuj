@@ -604,20 +604,24 @@ body:not(.has-motion) .contact-marquee { animation: none; }
 .home-showcase .media-card { width: 100%; margin-bottom: 16px; }
 .home-showcase .media-card figcaption { font-size: 14px; }
 
-.project-preview { width: max-content; min-width: min(300px, 92vw); max-width: 92vw; }
+.project-preview { width: max-content; min-width: min(300px, 92vw); max-width: 92vw; overflow: hidden; }
+.project-preview[open] { display: flex; flex-direction: column; }
 .project-preview > img, .project-preview > video {
   display: block;
   width: auto;
   max-width: 100%;
   height: auto;
   max-height: 72dvh;
+  min-height: 0;
+  flex: 0 1 auto;
   margin-inline: auto;
   object-fit: contain;
   background: #080808;
 }
 .project-preview > [hidden] { display: none; }
 .project-preview .preview-close { z-index: 2; }
-.project-preview .preview-copy h2 { font-size: clamp(20px, 3vw, 34px); }
+.project-preview .preview-copy { flex: none; }
+.project-preview .preview-copy h2 { font-size: clamp(20px, 3vw, 34px); overflow-wrap: anywhere; }
 @media (max-width: 800px) {
   .media-grid, .media-grid--shorts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
