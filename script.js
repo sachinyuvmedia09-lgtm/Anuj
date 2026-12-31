@@ -262,7 +262,8 @@ function initProjectPreview() {
       if (preview.open || closing) return;
       event.preventDefault();
       opener = link;
-      title.textContent = link.closest("figure").querySelector("figcaption").textContent.trim();
+      const caption = link.nextElementSibling;
+      title.textContent = [...caption.children].map(part => part.textContent.trim()).join(" \u2014 ");
       const playingVideo = link.dataset.preview === "video";
       image.hidden = playingVideo;
       video.hidden = !playingVideo;
