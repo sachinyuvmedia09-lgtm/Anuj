@@ -9,6 +9,7 @@ on:
       - '*.js'
       - 'assets/**'
       - '.gitattributes'
+      - '.github/workflows/pages.yml'
   workflow_dispatch:
 
 permissions:
@@ -34,7 +35,7 @@ jobs:
         run: |
           git lfs fsck
           mkdir _site
-          cp index.html design.html video.html content.html styles.css script.js _site/
+          cp index.html design.html video.html contact.html styles.css script.js _site/
           cp -r assets _site/
       - uses: actions/upload-pages-artifact@v4
         with:

@@ -721,3 +721,33 @@ body:not(.has-motion) .contact-marquee { animation: none; }
   .about-gallery .media-card:first-child { grid-column: 1 / -1; }
   .about-gallery .media-card:not(:first-child) img { aspect-ratio: 4 / 5; }
 }
+.contact-page { padding: clamp(120px, 15vw, 210px) max(20px, 3.2vw) clamp(60px, 8vw, 110px); }
+.contact-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(160px, .4fr);
+  align-items: center;
+  gap: clamp(24px, 7vw, 105px);
+  max-width: 1180px;
+  margin-inline: auto;
+}
+.contact-methods {
+  display: grid;
+  margin-top: clamp(24px, 4vw, 60px);
+  max-width: 460px;
+  font-style: normal;
+}
+.contact-methods > div {
+  display: grid;
+  gap: 4px;
+  padding-block: 11px;
+  border-top: 1px solid var(--line);
+}
+.contact-methods > div > span, .contact-location { color: #fffB; font-size: 13px; }
+.contact-methods a { justify-self: start; overflow-wrap: anywhere; text-underline-offset: .25em; }
+.contact-methods a:hover, .contact-methods a:focus-visible { text-decoration: underline; }
+.contact-video { width: min(100%, 270px); justify-self: center; }
+.contact-location { margin: 14px 0 0; }
+@media (max-width: 620px) {
+  .contact-layout { grid-template-columns: minmax(0, 1fr); }
+  .contact-video { justify-self: start; width: min(100%, 220px); }
+}

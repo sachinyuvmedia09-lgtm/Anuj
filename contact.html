@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b0b0b" />
+    <title>Contact | Sachin Banjara</title>
+    <meta name="description" content="Contact Sachin Banjara for video editing, graphic design, motion graphics, and multimedia projects." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="icon" href="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" />
+    <link rel="stylesheet" href="styles.css?v=contact-page" />
+    <script src="script.js?v=media-overlays" defer></script>
+    <noscript>
+      <style>
+        @media (max-width: 900px) {
+          .site-header { grid-template-columns: 1fr; align-content: center; gap: 6px; }
+          .desktop-nav { display: flex; justify-self: start; gap: 8px 14px; flex-wrap: wrap; }
+        }
+      </style>
+    </noscript>
+  </head>
+  <body id="home">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="Sachin Banjara home">
+        Sachin Banjara
+      </a>
+      <nav class="desktop-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="design.html">Design</a>
+        <a href="video.html">Video</a>
+        <a href="contact.html" aria-current="page">Contact</a>
+      </nav>
+      <a class="project-link" href="mailto:Creativesachin.editor@gmail.com">Start a Project <span>↗</span></a>
+      <button class="menu-toggle" type="button" aria-label="Open menu" aria-controls="mobile-menu" aria-expanded="false" hidden>
+        <span></span><span></span>
+      </button>
+      <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation">
+        <a href="index.html">Home</a>
+        <a href="design.html">Design</a>
+        <a href="video.html">Video</a>
+        <a href="contact.html" aria-current="page">Contact</a>
+        <a href="mailto:Creativesachin.editor@gmail.com">Start a Project <span aria-hidden="true">&#x2197;</span></a>
+      </nav>
+    </header>
+
+    <main id="main" class="contact-page" tabindex="-1">
+      <div class="contact-layout">
+        <div class="contact-intro">
+          <h1 class="page-heading">Contact</h1>
+          <address class="contact-methods">
+            <div>
+              <span>Email</span>
+              <a href="mailto:Creativesachin.editor@gmail.com">Creativesachin.editor@gmail.com</a>
+            </div>
+            <div>
+              <span>Phone</span>
+              <a href="tel:+918302253717">+91 83022 53717</a>
+            </div>
+            <div>
+              <span>Instagram</span>
+              <a href="https://www.instagram.com/official_sachin2416/">@official_sachin2416 <span aria-hidden="true">&#x2197;</span></a>
+            </div>
+          </address>
+          <p class="contact-location">Ajmer, Rajasthan, India</p>
+        </div>
+        <figure class="media-card contact-video" data-preview-card="video">
+          <a href="assets/video/portfolio/19-connect-with-me.mp4" data-preview="video" data-poster="assets/posters/portfolio/19-connect-with-me.webp" aria-label="Play video: Connect With Me">
+            <img src="assets/posters/portfolio/19-connect-with-me.webp" alt="" width="360" height="640" style="--media-ratio: 360 / 640" decoding="async" />
+            <span class="media-play" aria-hidden="true">&#9654;</span>
+          </a>
+          <figcaption><span class="media-title">Connect With Me</span></figcaption>
+        </figure>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <a class="footer-logo" href="index.html">Sachin Banjara</a>
+      <div class="footer-row">
+        <p>Multimedia Artist &middot; Ajmer, India</p>
+        <nav aria-label="Footer navigation">
+          <a href="index.html">Home</a>
+          <a href="design.html">Design</a>
+          <a href="video.html">Video</a>
+          <a href="contact.html" aria-current="page">Contact</a>
+        </nav>
+      </div>
+      <p class="copyright">© 2026 Sachin Banjara. All rights reserved.</p>
+    </footer>
+    <dialog class="project-preview" aria-labelledby="preview-title">
+      <button class="preview-close" type="button" aria-label="Close preview" autofocus>&times;</button>
+      <img alt="" hidden />
+      <video controls playsinline preload="none" aria-labelledby="preview-title" hidden></video>
+      <div class="preview-copy">
+        <h2 id="preview-title"></h2>
+      </div>
+    </dialog>
+  </body>
+</html>

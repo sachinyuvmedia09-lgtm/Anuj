@@ -1,22 +1,22 @@
 # Sachin Banjara portfolio
 
-Open `index.html` directly. Home, Design, Video, and Content are independent static pages linked through the shared header and footer. For an HTTP preview with cross-document transitions in supported browsers, run `python -m http.server 8000` from this folder and open `http://localhost:8000/`.
+Open `index.html` directly. Home, Design, Video, and Contact are independent static pages linked through the shared header and footer. For an HTTP preview with cross-document transitions in supported browsers, run `python -m http.server 8000` from this folder and open `http://localhost:8000/`.
 
 | Page | Content |
 | --- | --- |
-| `index.html` | Existing homepage, experience, tools, education, and contact, with selected Design, Video, and Content summaries |
+| `index.html` | Homepage, selected work, experience, tools, and education |
 | `design.html` | Campaign visuals, thumbnails, branding, social graphics, and freelance design experience |
 | `video.html` | Educational and promotional editing, freelance video, and motion graphics experience |
-| `content.html` | Content planning and campaign collaboration, YouTube metadata, and social media experience |
+| `contact.html` | Email, phone, Instagram, location, and contact video |
 
 The four pages share `styles.css` and `script.js`. The navigation is written directly into each page to support direct file access and static hosting. Set `aria-current="page"` on the matching header, mobile, and footer links when adding a page.
 
 ## Portfolio media
 
-- **Home** shows three selected previews per category and links to the introduction and contact videos.
+- **Home** shows selected work and links to the portfolio introduction.
 - **Design** contains 18 YouTube thumbnails and 8 social design pieces, including the three Aarambh carousel slides. Open any artwork for a full-resolution preview.
 - **Video** contains 27 playable clips grouped by featured projects, shorts, editing, trailers, client work, motion work, samples, and portfolio introductions. Play clips manually in the preview with native playback, volume, mute, and fullscreen controls.
-- **Content** connects four matching video and thumbnail packages and links to the Aarambh and career guidance work in Design.
+- **Contact** offers direct ways to get in touch and a playable contact video.
 
 Public derivatives are organized under `assets/design/`, `assets/video/`, and `assets/posters/`. Images use lazy WebP previews and full-resolution WebP copies. Video uses H.264 MP4 with fast-start metadata and lightweight WebP posters. Playback is requested only on demand. Compatible tracks were copied when re-encoding produced a larger file. The largest-resolution motion clips were scaled to fit 1080p landscape or vertical bounds while retaining their aspect ratios. The originals in Downloads are intact.
 
