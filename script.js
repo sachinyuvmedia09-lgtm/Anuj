@@ -238,9 +238,14 @@ function initProjectPreview() {
   const image = preview.querySelector("img");
   const video = preview.querySelector("video");
   const title = preview.querySelector("h2");
+  const copy = preview.querySelector(".preview-copy");
   const close = preview.querySelector(".preview-close");
   let closing = false;
   let opener;
+
+  image.addEventListener("load", () => {
+    preview.style.setProperty("--preview-ratio", image.naturalWidth / image.naturalHeight);
+  });
 
   async function closePreview() {
     if (closing || !preview.open) return;
@@ -265,14 +270,20 @@ function initProjectPreview() {
       const caption = link.nextElementSibling;
       title.textContent = [...caption.children].map(part => part.textContent.trim()).join(" \u2014 ");
       const playingVideo = link.dataset.preview === "video";
+      preview.classList.toggle("is-image-preview", !playingVideo);
+      copy.hidden = !playingVideo;
       image.hidden = playingVideo;
       video.hidden = !playingVideo;
       if (playingVideo) {
         video.poster = link.dataset.poster || link.querySelector("img").src;
         video.src = link.href;
       } else {
+        const thumbnail = link.querySelector("img");
+        const width = thumbnail.naturalWidth || thumbnail.width;
+        const height = thumbnail.naturalHeight || thumbnail.height;
+        preview.style.setProperty("--preview-ratio", width / height);
         image.src = link.href;
-        image.alt = link.querySelector("img").alt;
+        image.alt = thumbnail.alt;
       }
       preview.showModal();
       close.focus();
