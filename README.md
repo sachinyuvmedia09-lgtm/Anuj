@@ -23,3 +23,7 @@ Public derivatives are organized under `assets/design/`, `assets/video/`, and `a
 The web asset set is about **754 MB**, down from **956 MB** for the corresponding source files. This is the size on disk, not a page-load transfer. Across all 26 designs, the small preview files add up to about 1.6 MB before browser caching. There are no video downloads on an initial page visit.
 
 Layered Photoshop files that yielded distinct work were flattened for the gallery. The duplicate layered career export, the full carousel source sheet, After Effects project files and autosaves, editing sound effects, project footage, and downloaded reference material remain in the source folder. The separate `portrixe-enhanced/` project is independent of this portfolio.
+
+## Git LFS and deployment
+
+Portfolio MP4s are stored in Git LFS. Use `git lfs pull` after cloning if the files were not downloaded automatically. The Pages workflow fetches the videos and publishes the actual MP4s in its static artifact.
