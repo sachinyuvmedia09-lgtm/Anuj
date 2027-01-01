@@ -263,11 +263,18 @@ function initDragGalleries() {
       }
     }
 
+    function announceCenter() {
+      gallery.dispatchEvent(new CustomEvent("gallery-settled", {
+        bubbles: true, detail: cards[wrap(Math.round(position))]
+      }));
+    }
+
     function measure() {
       width = cards[0].getBoundingClientRect().width;
       if (!width) return;
       step = width + parseFloat(getComputedStyle(gallery).columnGap);
       render();
+      if (!gesture && destination === undefined) announceCenter();
     }
 
     function stop() {
@@ -283,6 +290,7 @@ function initDragGalleries() {
       if (motion.matches || !inView || Math.abs(distance) < .002) {
         position = wrap(target);
         render();
+        announceCenter();
         return;
       }
 
@@ -303,7 +311,10 @@ function initDragGalleries() {
         position = t === 1 ? wrap(target) : start + distance * progress;
         render();
         if (t < 1) frame = requestAnimationFrame(advance);
-        else stop();
+        else {
+          stop();
+          announceCenter();
+        }
       }
 
       frame = requestAnimationFrame(advance);
@@ -318,7 +329,9 @@ function initDragGalleries() {
     });
 
     gallery.addEventListener("pointerdown", event => {
-      if (!event.isPrimary || event.button !== 0 || gesture || event.target.closest("video")) return;
+      if (!event.isPrimary || event.button !== 0 || gesture) return;
+      const video = event.target.closest("video");
+      if (video && (document.fullscreenElement || event.clientY >= video.getBoundingClientRect().bottom - 54)) return;
       stop();
       suppressClick = false;
       gesture = {
@@ -466,9 +479,12 @@ function initInlineVideo() {
   player.preload = "none";
   let playingFrame;
   let trigger;
+  let autoFrame;
+  let autoVisible = false;
 
   function stop() {
     if (!playingFrame) return;
+    if (playingFrame !== autoFrame) visibility.unobserve(playingFrame);
     player.pause();
     player.removeAttribute("src");
     player.removeAttribute("poster");
@@ -479,8 +495,44 @@ function initInlineVideo() {
     playingFrame = trigger = undefined;
   }
 
+  function start(link, autoplay) {
+    const frame = link.parentElement;
+    if (frame === playingFrame) return;
+    stop();
+    trigger = link;
+    playingFrame = frame;
+    player.muted = autoplay;
+    player.setAttribute("aria-label", link.getAttribute("aria-label").replace("Play video: ", ""));
+    player.poster = link.dataset.poster || link.querySelector("img").src;
+    player.src = link.href;
+    frame.append(player);
+    frame.classList.add("is-playing");
+    link.setAttribute("aria-hidden", "true");
+    visibility.observe(frame);
+    player.play().catch(() => {});
+  }
+
+  function autoplayCentered() {
+    if (autoVisible && autoFrame?.isConnected && !document.hidden && !playingFrame) {
+      start(autoFrame.querySelector("a"), true);
+    }
+  }
+
   const visibility = new IntersectionObserver(entries => {
-    if (entries.some(entry => entry.target === playingFrame && !entry.isIntersecting)) stop();
+    for (const entry of entries) {
+      if (entry.target === autoFrame) autoVisible = entry.intersectionRatio >= .4;
+      if (entry.target === playingFrame && !entry.isIntersecting) stop();
+    }
+    autoplayCentered();
+  }, { threshold: [0, .4] });
+
+  document.addEventListener("gallery-settled", event => {
+    const next = event.detail.querySelector(".video-frame");
+    if (!next || next === autoFrame) return;
+    if (autoFrame) visibility.unobserve(autoFrame);
+    autoFrame = next;
+    autoVisible = false;
+    visibility.observe(next);
   });
 
   document.addEventListener("click", event => {
@@ -488,28 +540,23 @@ function initInlineVideo() {
     if (!link || event.defaultPrevented || event.button !== 0 ||
         event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    stop();
-    trigger = link;
-    playingFrame = link.parentElement;
     const card = link.closest("figure");
     card.closest("[data-drag-gallery]")?.dispatchEvent(new CustomEvent("gallery-center", { detail: card }));
-    player.setAttribute("aria-label", link.getAttribute("aria-label").replace("Play video: ", ""));
-    player.poster = link.dataset.poster || link.querySelector("img").src;
-    player.src = link.href;
-    playingFrame.append(player);
-    playingFrame.classList.add("is-playing");
-    link.setAttribute("aria-hidden", "true");
-    visibility.disconnect();
-    visibility.observe(playingFrame);
+    start(link, false);
     if (event.detail === 0) player.focus({ preventScroll: true });
-    player.play().catch(() => {});
   });
 
   document.addEventListener("gallery-moving", event => {
+    if (autoFrame && event.target.contains(autoFrame)) {
+      visibility.unobserve(autoFrame);
+      autoFrame = undefined;
+      autoVisible = false;
+    }
     if (playingFrame && event.target.contains(playingFrame)) stop();
   });
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) stop();
+    else autoplayCentered();
   });
   window.addEventListener("pagehide", stop);
 }
@@ -671,9 +718,9 @@ updateMotionPreference();
 motion.addEventListener("change", updateMotionPreference);
 initNavigation();
 initHeroSlideshow();
+initInlineVideo();
 initDragGalleries();
 initFormatGallery();
-initInlineVideo();
 initPageEntrance();
 initEditorialReveals();
 initCounters();
