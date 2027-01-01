@@ -24,7 +24,7 @@ Avoid generic phrases such as “elevating brands,” “pushing boundaries,” 
 
 | Placement | Headline | Supporting copy |
 | --- | --- | --- |
-| Home hero | Sachin Banjara | I’m a multimedia artist in Ajmer. I design thumbnails and campaign visuals, edit videos, and make motion graphics. |
+| Home hero | Sachin Banjara | |
 | Home design | A clear first impression | I design YouTube thumbnails that give viewers a quick read on what a lesson, story, or explainer is about. |
 | Home video | The rhythm of the cut | I use pacing and motion to carry a lesson, a product story, or a short edit from one beat to the next. |
 | Design | Design | I design YouTube thumbnails for lessons, explainers, and editorial videos. I use type and imagery to make the subject clear at a glance. |

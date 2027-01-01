@@ -1116,17 +1116,6 @@ body:not(.has-motion) .contact-marquee { animation: none; }
 .format-archive { margin-top: clamp(1rem, 4vw, 4rem); }
 
 /* Supporting editorial copy */
-.cinematic-intro {
-  position: absolute;
-  inset-inline-start: 50%;
-  width: min(40ch, calc(100vw - 2.5rem));
-  transform: translateX(-50%);
-  margin: clamp(1.15rem, 3vw, 2.5rem) 0 0;
-  color: #d6d2cb;
-  font-size: clamp(.92rem, 1.3vw, 1.125rem);
-  line-height: 1.55;
-  text-wrap: balance;
-}
 .selected-showcase .editorial-heading h2 { text-wrap: balance; }
 .contact-lead {
   max-width: 38ch;
