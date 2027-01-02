@@ -1,4 +1,4 @@
-# Sachin Banjara portfolio
+# Sachin portfolio
 
 Open `index.html` directly. Design and Video are the two portfolio galleries. Home and Contact are in the shared navigation. About and Content remain available at their existing URLs. For an HTTP preview with cross-document transitions in supported browsers, run `python -m http.server 8000` from this folder and open `http://localhost:8000/`.
 

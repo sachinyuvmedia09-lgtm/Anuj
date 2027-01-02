@@ -741,11 +741,17 @@ function initCinematicHero() {
 
   const finePointer = matchMedia("(hover: hover) and (pointer: fine)");
   const config = {
-    desktop: 15500, tablet: 7200, mobile: 3200,
-    duration: 1750, radius: 178, displacement: 110,
+    desktop: 26000, tablet: 12000, mobile: 5200,
+    duration: 1600, stagger: 420, scatter: 180, radius: 225, displacement: 165,
+    burstStrength: 2.4, burstSpring: 18, burstDamping: 7.5,
     spring: 28, damping: 8, depth: 6, pixelRatio: 1.5
   };
-  const stride = 9;
+  const stride = 14;
+  const tones = Array.from({ length: 12 }, (_, index) => {
+    const heat = index / 11;
+    return `rgb(255, ${Math.round(255 - 165 * heat)}, ${Math.round(255 - 201 * heat)})`;
+  });
+  const paths = new Array(tones.length);
   const pointer = { x: 0, y: 0, active: false };
   let particles = new Float32Array(0);
   let width = 0;
@@ -759,7 +765,7 @@ function initCinematicHero() {
   let frame = 0;
   let resizeTimer = 0;
   let previous = 0;
-  let elapsed = config.duration;
+  let elapsed = config.duration + config.stagger;
   let entrancePending = scrollY < 40;
   let tiltX = 0;
   let tiltY = 0;
@@ -771,10 +777,25 @@ function initCinematicHero() {
   }
 
   function rebuild() {
-    if (motion.matches || !ready || suspended) return;
+    if (!ready || suspended) return;
     width = stage.clientWidth;
     height = stage.clientHeight;
     if (!width || !height) return;
+    const text = heading.textContent.trim();
+    const font = getComputedStyle(heading);
+    sampler.font = `${font.fontWeight} ${font.fontSize} ${font.fontFamily}`;
+    sampler.letterSpacing = font.letterSpacing;
+    const inkBounds = sampler.measureText(text);
+    const inkWidth = inkBounds.actualBoundingBoxLeft + inkBounds.actualBoundingBoxRight;
+    if (inkWidth > 0) {
+      const scale = width / inkWidth;
+      if (Math.abs(width - inkWidth) > 1) {
+        heading.style.fontSize = `${parseFloat(font.fontSize) * scale}px`;
+      }
+      heading.style.left = `${(inkBounds.width / 2 + inkBounds.actualBoundingBoxLeft - inkWidth / 2) * scale}px`;
+    }
+    if (motion.matches) return;
+
     mobile = width <= 660;
     const limit = (mobile ? config.mobile : width < 1100 ? config.tablet : config.desktop) * quality;
     const ratio = Math.min(devicePixelRatio || 1, mobile || quality < 1 ? 1 : config.pixelRatio);
@@ -791,7 +812,7 @@ function initCinematicHero() {
     sample.height = Math.ceil(box.height) + padding * 2;
     sampler.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
     sampler.letterSpacing = style.letterSpacing;
-    const metrics = sampler.measureText("Sachin Banjara");
+    const metrics = sampler.measureText(heading.textContent.trim());
     for (const word of words) {
       const bounds = word.getBoundingClientRect();
       const baseline = (bounds.height - metrics.fontBoundingBoxAscent - metrics.fontBoundingBoxDescent) / 2
@@ -810,27 +831,28 @@ function initCinematicHero() {
         const tx = x + box.left - stageBox.left - padding + Math.random() * .8;
         const ty = y + box.top - stageBox.top - padding + Math.random() * .8;
         const depth = Math.random() * 2 - 1;
-        const fromX = tx + (tx - width / 2) * .22 + (Math.random() - .5) * Math.min(230, width * .55);
-        const fromY = ty + (Math.random() - .5) * Math.min(260, height * .6);
-        points.push(tx, ty, tx, ty, 0, 0, depth, fromX, fromY);
+        const seed = Math.random();
+        const angle = seed * Math.PI * 2;
+        const distance = config.scatter * (.35 + (depth + 1) * .375);
+        const fromX = tx + Math.cos(angle) * distance;
+        const fromY = ty + Math.sin(angle) * distance;
+        points.push(tx, ty, tx, ty, 0, 0, depth, fromX, fromY, seed * config.stagger, 0, 0, 0, 0);
       }
     }
     particles = new Float32Array(points);
     if (!particles.length) {
-      hero.classList.remove("is-rendering", "is-assembling");
+      hero.classList.remove("is-rendering");
       return;
     }
     if (entrancePending) {
       elapsed = 0;
       entrancePending = false;
-      hero.classList.add("is-assembling");
       try {
         sessionStorage.setItem("portfolio-cinematic-entrance", "1");
       } catch {
         // The entrance still works without session storage.
       }
     }
-    context.fillStyle = style.color;
     hero.classList.add("is-rendering");
     schedule();
   }
@@ -848,20 +870,20 @@ function initCinematicHero() {
     previous = now;
     const dt = Math.min(frameTime / 1000, .035);
     elapsed += frameTime;
-    const assembly = Math.min(1, elapsed / config.duration);
-    const spread = (1 - assembly) ** 3;
-    if (assembly === 1) hero.classList.remove("is-assembling");
+    const assembly = Math.min(1, elapsed / (config.duration + config.stagger));
 
     const active = finePointer.matches && pointer.active && assembly > .72;
     const follow = 1 - Math.exp(-dt * 4);
     tiltX += ((active ? pointer.x / width * 2 - 1 : 0) - tiltX) * follow;
     tiltY += ((active ? pointer.y / height * 2 - 1 : 0) - tiltY) * follow;
     const drag = Math.exp(-config.damping * dt);
-    const size = (mobile ? 1.25 : 1.55) / Math.sqrt(quality);
+    const burstDecay = Math.exp(-config.burstDamping * dt);
+    const size = (mobile ? 1.6 : 2) / Math.sqrt(quality);
     const tick = now / 1000;
     const radiusSquared = config.radius ** 2;
     context.clearRect(0, 0, width, height);
-    context.globalAlpha = .42 + assembly * .54;
+    context.globalAlpha = Math.min(.98, .35 + assembly * .63);
+    for (let index = 0; index < paths.length; index++) paths[index] = new Path2D();
     const idle = Math.sin(tick * 1.35) * .38;
     for (let i = 0; i < particles.length; i += stride) {
       const tx = particles[i];
@@ -886,13 +908,30 @@ function initCinematicHero() {
       const y = particles[i + 3] += vy * dt;
       particles[i + 4] = vx;
       particles[i + 5] = vy;
-      const dot = size + depth * .36;
+      const progress = Math.max(0, Math.min(1, (elapsed - particles[i + 9]) / config.duration));
+      if (!progress) continue;
+      const spread = (1 - progress) ** 3;
       const perspective = tiltX * (tx / width - .5) + tiltY * (ty / height - .5);
-      context.fillRect(
-        x + (particles[i + 7] - tx) * spread + depth * (tiltX * config.depth + idle) + perspective * (tx / width - .5) * 10,
-        y + (particles[i + 8] - ty) * spread + depth * (tiltY * config.depth - idle) + perspective * (ty / height - .5) * 10,
-        dot, dot
-      );
+      const burstVx = (particles[i + 12] - particles[i + 10] * config.burstSpring * dt) * burstDecay;
+      const burstVy = (particles[i + 13] - particles[i + 11] * config.burstSpring * dt) * burstDecay;
+      particles[i + 12] = burstVx;
+      particles[i + 13] = burstVy;
+      const burstX = particles[i + 10] += burstVx * dt;
+      const burstY = particles[i + 11] += burstVy * dt;
+      const drawX = x + burstX + (particles[i + 7] - tx) * spread + depth * (tiltX * config.depth + idle)
+        + perspective * (tx / width - .5) * 10;
+      const drawY = y + burstY + (particles[i + 8] - ty) * spread + depth * (tiltY * config.depth - idle)
+        + perspective * (ty / height - .5) * 10;
+      const displacement = Math.hypot(drawX - tx, drawY - ty);
+      const heat = Math.max(0, Math.min(1, (displacement - 3) / 36));
+      const radius = (size * (1 + heat * .85) + depth * .36) / 2;
+      const path = paths[Math.round(heat * (tones.length - 1))];
+      path.moveTo(drawX + radius, drawY);
+      path.arc(drawX, drawY, radius, 0, Math.PI * 2);
+    }
+    for (let index = 0; index < paths.length; index++) {
+      context.fillStyle = tones[index];
+      context.fill(paths[index]);
     }
     if (quality === 1) {
       slowFrames = frameTime > (mobile ? 51 : 25) ? slowFrames + 1 : Math.max(0, slowFrames - 1);
@@ -937,6 +976,28 @@ function initCinematicHero() {
     pointer.active = true;
   }, { passive: true });
   heading.addEventListener("pointerleave", () => { pointer.active = false; });
+  stage.addEventListener("click", (event) => {
+    if (motion.matches) return;
+    const box = stage.getBoundingClientRect();
+    const x = event.clientX - box.left;
+    const y = event.clientY - box.top;
+    const strength = config.burstStrength;
+    const radius = Math.min(90 + 70 * Math.sqrt(strength) + config.radius * .25, width * .65);
+    for (let i = 0; i < particles.length; i += stride) {
+      const dx = particles[i + 2] + particles[i + 10] - x;
+      const dy = particles[i + 3] + particles[i + 11] - y;
+      const distance = Math.hypot(dx, dy);
+      if (distance >= radius) continue;
+      const depth = particles[i + 6];
+      const seed = particles[i + 9] / config.stagger;
+      const angle = Math.atan2(dy, dx) + (seed - .5) * .55;
+      const falloff = 1 - distance / radius;
+      const impulse = 950 * strength * (.2 + .8 * falloff ** 2) * (.85 + depth * .25);
+      particles[i + 12] += Math.cos(angle) * impulse;
+      particles[i + 13] += Math.sin(angle) * impulse;
+    }
+    schedule();
+  });
   const observer = new ResizeObserver(() => {
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(rebuild, 130);
@@ -951,7 +1012,7 @@ function initCinematicHero() {
   motion.addEventListener("change", () => {
     if (motion.matches) {
       pause();
-      hero.classList.remove("is-rendering", "is-assembling");
+      hero.classList.remove("is-rendering");
     } else {
       entrancePending = false;
       updateScroll();
@@ -961,7 +1022,7 @@ function initCinematicHero() {
   canvas.addEventListener("contextlost", () => {
     pause();
     particles = new Float32Array(0);
-    hero.classList.remove("is-rendering", "is-assembling");
+    hero.classList.remove("is-rendering");
   });
   canvas.addEventListener("contextrestored", rebuild);
   window.addEventListener("pagehide", () => {
@@ -987,3 +1048,46 @@ function initCinematicHero() {
 }
 
 initCinematicHero();
+
+function initFilmSharing() {
+  const button = document.querySelector("[data-share-film]");
+  if (!button) return;
+  const film = button.closest("section");
+  const dialog = film.querySelector("dialog");
+  const input = dialog.querySelector("input");
+  const status = film.querySelector("[data-film-status]");
+  const canonical = document.querySelector('link[rel="canonical"]');
+  const url = new URL(canonical?.href || location.href);
+  url.hash = film.id;
+  input.value = url.href;
+  button.hidden = false;
+  let resetTimer;
+
+  button.addEventListener("click", async () => {
+    const share = { title: "ICE — Alternate Scents | Sachin", url: url.href };
+    if (navigator.share && (!navigator.canShare || navigator.canShare(share))) {
+      try {
+        await navigator.share(share);
+        return;
+      } catch (error) {
+        if (error.name === "AbortError") return;
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(url.href);
+      clearTimeout(resetTimer);
+      button.firstChild.textContent = "Link copied ";
+      status.textContent = "Film link copied.";
+      resetTimer = setTimeout(() => {
+        button.firstChild.textContent = "Share film ";
+        status.textContent = "";
+      }, 2200);
+    } catch {
+      dialog.showModal();
+      input.focus();
+      input.select();
+    }
+  });
+}
+
+initFilmSharing();

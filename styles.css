@@ -802,6 +802,7 @@ body:not(.has-motion) .contact-marquee { animation: none; }
   --hero-progress: 0;
   position: relative;
   isolation: isolate;
+  container-type: inline-size;
   display: grid;
   grid-template-rows: 1fr;
   min-height: max(30rem, 100svh);
@@ -817,8 +818,9 @@ body:not(.has-motion) .contact-marquee { animation: none; }
 .cinematic-stage {
   position: relative;
   display: grid;
-  place-items: center;
-  padding: 7rem 5vw 1rem;
+  place-items: end center;
+  grid-template-columns: minmax(0, 1fr);
+  padding: 0;
   transform: translateY(calc(-58px * var(--hero-progress)));
   opacity: calc(1 - .9 * var(--hero-progress));
 }
@@ -826,23 +828,15 @@ body:not(.has-motion) .contact-marquee { animation: none; }
 .cinematic-title { position: relative; text-align: center; }
 .cinematic-title h1 {
   margin: 0;
-  font-size: clamp(4rem, 11.45vw, 15rem);
+  position: relative;
+  font-size: 30.4cqw;
   font-weight: 700;
-  line-height: .98;
+  line-height: .85;
   letter-spacing: -.075em;
   white-space: nowrap;
 }
 .cinematic-title h1 span { display: inline-block; }
 .cinematic-hero.is-rendering h1 { opacity: 0; }
-.cinematic-hero.is-assembling h1 { opacity: .14; }
-@media (max-width: 660px) {
-  .cinematic-title h1 {
-    display: grid;
-    justify-items: center;
-    font-size: clamp(3rem, 18vw, 7rem);
-  }
-  .cinematic-stage { padding-inline: 1rem; }
-}
 @media (prefers-reduced-motion: reduce) {
   .cinematic-stage { transform: none; opacity: 1; }
   .cinematic-hero.is-rendering h1 { opacity: 1; }
@@ -1147,3 +1141,108 @@ body:not(.has-motion) .contact-marquee { animation: none; }
 .is-curved.is-dragging .video-frame > a { cursor: grabbing; }
 
 .format-archive .media-artwork img { filter: none; scale: 1; }
+
+.hero-work-link { display: none; }
+.featured-film {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 22rem);
+  align-items: center;
+  gap: clamp(1.5rem, 7vw, 7rem);
+  max-width: 62rem;
+}
+.featured-film-credit {
+  margin: 0 0 .65rem;
+  color: #b8c7ce;
+  font-size: .83rem;
+}
+.featured-film-credit span { margin-inline: .25em; }
+.featured-film h2 {
+  margin: 0;
+  font-size: clamp(5rem, 16vw, 11rem);
+  line-height: .8;
+  letter-spacing: -.085em;
+}
+.featured-film-frame { min-width: 0; margin: 0; }
+.featured-film-frame .video-frame {
+  aspect-ratio: 9 / 16;
+  border: 1px solid #53666f;
+  background: #111b20;
+}
+.featured-film-frame .video-frame > a { overflow: hidden; }
+.featured-film-frame a:focus-visible { outline-offset: -4px; }
+.featured-film-frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.featured-film-frame figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  min-height: 48px;
+  color: #b8c7ce;
+  font-size: .82rem;
+}
+.featured-film-frame button, .film-share-dialog button {
+  min-height: 44px;
+  padding: 0 .5rem;
+  border: 0;
+  background: transparent;
+  color: white;
+  font: inherit;
+  cursor: pointer;
+}
+.featured-film-frame button:hover { text-decoration: underline; }
+.film-share-dialog {
+  width: min(28rem, calc(100% - 2rem));
+  padding: 1.25rem;
+  border: 1px solid #53666f;
+  background: #111b20;
+  color: white;
+}
+.film-share-dialog::backdrop { background: #000b; }
+.film-share-dialog form { float: right; }
+.film-share-dialog label { display: block; margin-bottom: .5rem; }
+.film-share-dialog input {
+  width: 100%;
+  padding: .65rem;
+  border: 1px solid #53666f;
+  background: #000;
+  color: white;
+  font: inherit;
+}
+.featured-film [data-film-status] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+@media (max-width: 650px) {
+  .cinematic-hero { min-height: max(26rem, 82svh); }
+  .cinematic-stage { padding-bottom: 3rem; }
+  .hero-work-link {
+    position: absolute;
+    inset: auto max(20px, 5vw) 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 48px;
+    border-bottom: 1px solid #ffffff50;
+    font-size: .87rem;
+  }
+  .selected-showcase .editorial-heading { gap: .35rem; }
+  .selected-showcase .editorial-heading .portfolio-link { min-height: 44px; }
+  .featured-film {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+  .featured-film-frame { width: min(100%, 19rem); justify-self: center; }
+}
+@media (max-width: 650px) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .featured-film-frame img {
+      animation: film-frame-settle linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+    @keyframes film-frame-settle { from { scale: 1.12; } to { scale: 1; } }
+  }
+}
